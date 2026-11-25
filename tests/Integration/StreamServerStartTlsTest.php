@@ -61,9 +61,36 @@ final class StreamServerStartTlsTest extends TestCase
     }
 
     /**
+     * Boot the fixture server, run the client, then kill it. A boot-phase
+     * port collision on a shared runner is retried on a fresh port.
+     *
      * @param callable(int): void $client
      */
     private function withServer(callable $client): void
+    {
+        $collision = '';
+
+        for ($attempt = 0; $attempt < 3; $attempt++) {
+            $collision = $this->bootServerOnce($client);
+
+            if ($collision === '') {
+                return;
+            }
+        }
+
+        self::fail("STARTTLS IMAP server could not bind a port in three attempts:\n" . $collision);
+    }
+
+    /**
+     * A randomly chosen port can be taken on a busy shared runner between
+     * the pick and the child's bind; that one failure answers the fixture's
+     * stderr for a retry, and every other failure surfaces untouched.
+     *
+     * @param callable(int): void $client
+     *
+     * @return string The fixture's stderr when its port was already taken, empty otherwise.
+     */
+    private function bootServerOnce(callable $client): string
     {
         $port = random_int(25000, 49999);
         $stderr = tempnam(sys_get_temp_dir(), 'imap-starttls-') ?: throw new RuntimeException('temp file failed');
@@ -85,12 +112,20 @@ final class StreamServerStartTlsTest extends TestCase
         try {
             $client($port);
         } catch (Throwable $failure) {
-            throw new RuntimeException($failure->getMessage() . "\n--- fixture stderr ---\n" . file_get_contents($stderr));
+            $log = (string) file_get_contents($stderr);
+
+            if (str_contains($log, 'Address already in use')) {
+                return $log;
+            }
+
+            throw new RuntimeException($failure->getMessage() . "\n--- fixture stderr ---\n" . $log, 0, $failure);
         } finally {
             proc_terminate($proc);
             proc_close($proc);
             @unlink($stderr);
         }
+
+        return '';
     }
 
     /**
