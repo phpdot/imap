@@ -57,12 +57,12 @@ final class EventEmitterTest extends TestCase
     public function eventRejectCarriesDetails(): void
     {
         $event = new LoginEvent(new LoginCommand(new Tag('A001'), 'user', 'pass'));
-        $event->reject('Bad password', ResponseStatus::No, ResponseCode::AuthenticationFailed);
+        $event->reject('Bad password', ResponseStatus::NO, ResponseCode::AUTHENTICATION_FAILED);
 
         self::assertTrue($event->isHandled());
         self::assertFalse($event->isAccepted());
-        self::assertSame(ResponseStatus::No, $event->getRejectStatus());
-        self::assertSame(ResponseCode::AuthenticationFailed, $event->getRejectCode());
+        self::assertSame(ResponseStatus::NO, $event->getRejectStatus());
+        self::assertSame(ResponseCode::AUTHENTICATION_FAILED, $event->getRejectCode());
         self::assertSame('Bad password', $event->getRejectText());
     }
 

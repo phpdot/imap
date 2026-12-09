@@ -115,7 +115,7 @@ final class WireFormatTest extends TestCase
             params: new BodyFieldParams(['CHARSET' => 'US-ASCII']),
             id: null,
             description: null,
-            encoding: ContentEncoding::SevenBit,
+            encoding: ContentEncoding::SEVEN_BIT,
             size: 3028,
             lines: 92,
         ));
@@ -135,7 +135,7 @@ final class WireFormatTest extends TestCase
         $bs = new BodyStructure(new BodyStructurePart(
             type: 'TEXT',
             subtype: 'PLAIN',
-            encoding: ContentEncoding::SevenBit,
+            encoding: ContentEncoding::SEVEN_BIT,
             size: 100,
             lines: 5,
             md5: 'abc123',
@@ -155,14 +155,14 @@ final class WireFormatTest extends TestCase
         $text = new BodyStructure(new BodyStructurePart(
             type: 'TEXT',
             subtype: 'PLAIN',
-            encoding: ContentEncoding::SevenBit,
+            encoding: ContentEncoding::SEVEN_BIT,
             size: 100,
             lines: 5,
         ));
         $html = new BodyStructure(new BodyStructurePart(
             type: 'TEXT',
             subtype: 'HTML',
-            encoding: ContentEncoding::QuotedPrintable,
+            encoding: ContentEncoding::QUOTED_PRINTABLE,
             size: 500,
             lines: 20,
         ));
@@ -186,7 +186,7 @@ final class WireFormatTest extends TestCase
         $bs = new BodyStructure(new BodyStructurePart(
             type: 'APPLICATION',
             subtype: 'PDF',
-            encoding: ContentEncoding::Base64,
+            encoding: ContentEncoding::BASE64,
             size: 50000,
             disposition: new BodyDisposition('ATTACHMENT', new BodyFieldParams(['FILENAME' => 'report.pdf'])),
         ));
@@ -214,7 +214,7 @@ final class WireFormatTest extends TestCase
         $innerBody = new BodyStructure(new BodyStructurePart(
             type: 'TEXT',
             subtype: 'PLAIN',
-            encoding: ContentEncoding::SevenBit,
+            encoding: ContentEncoding::SEVEN_BIT,
             size: 100,
             lines: 5,
         ));
@@ -222,7 +222,7 @@ final class WireFormatTest extends TestCase
         $bs = new BodyStructure(new BodyStructurePart(
             type: 'MESSAGE',
             subtype: 'RFC822',
-            encoding: ContentEncoding::SevenBit,
+            encoding: ContentEncoding::SEVEN_BIT,
             size: 2000,
             lines: 50,
             envelope: $innerEnvelope,

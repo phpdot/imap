@@ -148,7 +148,7 @@ final class CommandDispatcher
             return $this->buildAcceptResponse($command, $event);
         }
 
-        if ($command instanceof SelectCommand && $this->stateMachine->state() === ConnectionState::Selected) {
+        if ($command instanceof SelectCommand && $this->stateMachine->state() === ConnectionState::SELECTED) {
             $this->stateMachine->deselected();
         }
 
@@ -201,7 +201,7 @@ final class CommandDispatcher
         }
 
         if ($command instanceof \PHPdot\Mail\IMAP\Server\Command\StatusCommand) {
-            return in_array(\PHPdot\Mail\IMAP\DataType\Enum\StatusAttribute::HighestModseq, $command->attributes, true);
+            return in_array(\PHPdot\Mail\IMAP\DataType\Enum\StatusAttribute::HIGHEST_MODSEQ, $command->attributes, true);
         }
 
         if ($command instanceof FetchCommand) {
@@ -233,7 +233,7 @@ final class CommandDispatcher
             if (!$query instanceof \PHPdot\Mail\IMAP\DataType\DTO\SearchQuery) {
                 continue;
             }
-            if ($query->key === \PHPdot\Mail\IMAP\DataType\Enum\SearchKey::Modseq || self::usesModseq($query->children)) {
+            if ($query->key === \PHPdot\Mail\IMAP\DataType\Enum\SearchKey::MODSEQ || self::usesModseq($query->children)) {
                 return true;
             }
         }
@@ -372,7 +372,7 @@ final class CommandDispatcher
             $responses[] = $this->responseBuilder->ok(
                 $command->tag,
                 $command->name . ' completed',
-                $event->getResult()->readWrite && !$command->readOnly ? ResponseCode::ReadWrite : ResponseCode::ReadOnly,
+                $event->getResult()->readWrite && !$command->readOnly ? ResponseCode::READ_WRITE : ResponseCode::READ_ONLY,
             );
 
             return $responses;

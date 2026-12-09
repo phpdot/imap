@@ -13,20 +13,20 @@ namespace PHPdot\Mail\IMAP\DataType\Enum;
 
 enum FetchAttribute: string
 {
-    case Envelope = 'ENVELOPE';
-    case Flags = 'FLAGS';
-    case InternalDate = 'INTERNALDATE';
-    case Rfc822Size = 'RFC822.SIZE';
-    case Body = 'BODY';
-    case BodyStructure = 'BODYSTRUCTURE';
-    case Uid = 'UID';
-    case Binary = 'BINARY';
-    case BinaryPeek = 'BINARY.PEEK';
-    case BinarySize = 'BINARY.SIZE';
-    case BodySection = 'BODY[';
-    case BodyPeek = 'BODY.PEEK[';
-    case Modseq = 'MODSEQ';
-    case Rfc822 = 'RFC822';
-    case Rfc822Header = 'RFC822.HEADER';
-    case Rfc822Text = 'RFC822.TEXT';
+    case ENVELOPE = 'ENVELOPE';
+    case FLAGS = 'FLAGS';
+    case INTERNAL_DATE = 'INTERNALDATE';
+    case RFC822_SIZE = 'RFC822.SIZE';
+    case BODY = 'BODY';
+    case BODY_STRUCTURE = 'BODYSTRUCTURE';
+    case UID = 'UID';
+    case BINARY = 'BINARY';
+    case BINARY_PEEK = 'BINARY.PEEK';
+    case BINARY_SIZE = 'BINARY.SIZE';
+    case BODY_SECTION = 'BODY[';
+    case BODY_PEEK = 'BODY.PEEK[';
+    case MODSEQ = 'MODSEQ';
+    case RFC822 = 'RFC822';
+    case RFC822_HEADER = 'RFC822.HEADER';
+    case RFC822_TEXT = 'RFC822.TEXT';
 }

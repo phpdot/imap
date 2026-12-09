@@ -306,7 +306,7 @@ final class ClientProtocol
     private function processGreeting(GreetingResponse $greeting): void
     {
         $this->greeting = $greeting;
-        if ($greeting->responseText->code === ResponseCode::Capability) {
+        if ($greeting->responseText->code === ResponseCode::CAPABILITY) {
             $this->session->setCapabilities(
                 CapabilitySet::fromArray($greeting->responseText->codeData),
             );

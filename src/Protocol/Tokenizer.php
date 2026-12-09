@@ -62,7 +62,7 @@ final class Tokenizer
                 if ($depth === 0) {
                     throw new ParseException(
                         'Unexpected ")" without matching "("',
-                        ParseErrorCode::UnexpectedToken,
+                        ParseErrorCode::UNEXPECTED_TOKEN,
                         $pos,
                         $str,
                     );
@@ -77,7 +77,7 @@ final class Tokenizer
         if ($depth > 0) {
             throw new ParseException(
                 'Unterminated list: missing ")"',
-                ParseErrorCode::UnterminatedList,
+                ParseErrorCode::UNTERMINATED_LIST,
                 $pos,
                 $str,
             );
@@ -113,7 +113,7 @@ final class Tokenizer
                 $pos += 2;
             } elseif ($c === '"') {
                 $pos++;
-                return new Token(TokenType::String_, $value);
+                return new Token(TokenType::STRING_, $value);
             } else {
                 $value .= $c;
                 $pos++;
@@ -122,7 +122,7 @@ final class Tokenizer
 
         throw new ParseException(
             'Unterminated quoted string',
-            ParseErrorCode::UnterminatedString,
+            ParseErrorCode::UNTERMINATED_STRING,
             $pos,
             $str,
         );
@@ -135,7 +135,7 @@ final class Tokenizer
         if ($newDepth > self::MAX_DEPTH) {
             throw new ParseException(
                 'Maximum nesting depth exceeded',
-                ParseErrorCode::MaxDepthExceeded,
+                ParseErrorCode::MAX_DEPTH_EXCEEDED,
                 $pos,
                 $str,
             );
@@ -143,7 +143,7 @@ final class Tokenizer
 
         $children = $this->parseTokens($str, $pos, $len, $newDepth);
 
-        return new Token(TokenType::List_, null, $children);
+        return new Token(TokenType::LIST_, null, $children);
     }
 
     private function parseSection(string $str, int &$pos, int $len): Token
@@ -169,14 +169,14 @@ final class Tokenizer
         if ($bracketDepth > 0) {
             throw new ParseException(
                 'Unterminated section',
-                ParseErrorCode::UnterminatedSection,
+                ParseErrorCode::UNTERMINATED_SECTION,
                 $start,
                 $str,
             );
         }
 
         $pos++;
-        return new Token(TokenType::Section, $content);
+        return new Token(TokenType::SECTION, $content);
     }
 
     private function parseLiteral(string $str, int &$pos, int $len, bool $isLiteral8): Token
@@ -198,7 +198,7 @@ final class Tokenizer
         if ($pos >= $len) {
             throw new ParseException(
                 'Unterminated literal size',
-                ParseErrorCode::UnterminatedLiteral,
+                ParseErrorCode::UNTERMINATED_LITERAL,
                 $start,
                 $str,
             );
@@ -221,7 +221,7 @@ final class Tokenizer
             $pos += $available;
         }
 
-        $type = $isLiteral8 ? TokenType::Literal8 : TokenType::Literal;
+        $type = $isLiteral8 ? TokenType::LITERAL8 : TokenType::LITERAL;
         return new Token($type, $value);
     }
 
@@ -239,14 +239,14 @@ final class Tokenizer
         if ($pos >= $len) {
             throw new ParseException(
                 'Unterminated partial',
-                ParseErrorCode::InvalidPartial,
+                ParseErrorCode::INVALID_PARTIAL,
                 $start,
                 $str,
             );
         }
 
         $pos++;
-        return new Token(TokenType::Partial, $content);
+        return new Token(TokenType::PARTIAL, $content);
     }
 
     private function parseAtom(string $str, int &$pos, int $len): Token
@@ -271,7 +271,7 @@ final class Tokenizer
             $badOrd = $pos < $len ? ord($str[$pos]) : 0;
             throw new ParseException(
                 sprintf('Unexpected character: 0x%02X', $badOrd),
-                ParseErrorCode::InvalidCharacter,
+                ParseErrorCode::INVALID_CHARACTER,
                 $pos,
                 $str,
             );
@@ -284,22 +284,22 @@ final class Tokenizer
     {
 
         if (strtoupper($value) === 'NIL') {
-            return new Token(TokenType::Nil);
+            return new Token(TokenType::NIL);
         }
 
         if (preg_match('/^\d+$/', $value) === 1) {
-            return new Token(TokenType::Number, (int) $value);
+            return new Token(TokenType::NUMBER, (int) $value);
         }
 
         if ($value === '*') {
-            return new Token(TokenType::Sequence, $value);
+            return new Token(TokenType::SEQUENCE, $value);
         }
 
         if ((str_contains($value, ':') || str_contains($value, ','))
             && preg_match('/^(\d+|\*)([:,](\d+|\*)|:\*)*$/', $value) === 1) {
-            return new Token(TokenType::Sequence, $value);
+            return new Token(TokenType::SEQUENCE, $value);
         }
 
-        return new Token(TokenType::Atom, $value);
+        return new Token(TokenType::ATOM, $value);
     }
 }

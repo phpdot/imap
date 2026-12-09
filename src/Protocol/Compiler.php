@@ -26,16 +26,16 @@ final class Compiler
     public function compileToken(Token $token): string
     {
         return match ($token->type) {
-            TokenType::Nil => 'NIL',
-            TokenType::Atom => $token->stringValue(),
-            TokenType::Number => (string) $token->intValue(),
-            TokenType::String_ => $this->compileQuoted($token->stringValue()),
-            TokenType::Literal => $this->compileLiteral($token->stringValue()),
-            TokenType::Literal8 => $this->compileLiteral8($token->stringValue()),
-            TokenType::Sequence => $token->stringValue(),
-            TokenType::Section => '[' . $token->stringValue() . ']',
-            TokenType::Partial => '<' . $token->stringValue() . '>',
-            TokenType::List_ => '(' . $this->compileTokenList($token->children) . ')',
+            TokenType::NIL => 'NIL',
+            TokenType::ATOM => $token->stringValue(),
+            TokenType::NUMBER => (string) $token->intValue(),
+            TokenType::STRING_ => $this->compileQuoted($token->stringValue()),
+            TokenType::LITERAL => $this->compileLiteral($token->stringValue()),
+            TokenType::LITERAL8 => $this->compileLiteral8($token->stringValue()),
+            TokenType::SEQUENCE => $token->stringValue(),
+            TokenType::SECTION => '[' . $token->stringValue() . ']',
+            TokenType::PARTIAL => '<' . $token->stringValue() . '>',
+            TokenType::LIST_ => '(' . $this->compileTokenList($token->children) . ')',
         };
     }
 

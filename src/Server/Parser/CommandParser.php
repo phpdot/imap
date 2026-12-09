@@ -84,7 +84,7 @@ final class CommandParser
         try {
             return ModifiedUtf7::decode($wire);
         } catch (EncodingException $e) {
-            throw new ParseException($e->getMessage(), ParseErrorCode::InvalidCommand);
+            throw new ParseException($e->getMessage(), ParseErrorCode::INVALID_COMMAND);
         }
     }
 
@@ -100,7 +100,7 @@ final class CommandParser
         if (count($tokens) < 2) {
             throw new ParseException(
                 'Command must have at least a tag and command name',
-                ParseErrorCode::InvalidCommand,
+                ParseErrorCode::INVALID_COMMAND,
                 0,
                 $line,
             );
@@ -108,7 +108,7 @@ final class CommandParser
 
         $tag = new Tag($tokens[0]->stringValue());
         if ($tag->value === '*' || $tag->value === '+') {
-            throw new ParseException('A command tag cannot be ' . $tag->value, ParseErrorCode::InvalidCommand);
+            throw new ParseException('A command tag cannot be ' . $tag->value, ParseErrorCode::INVALID_COMMAND);
         }
         $commandName = strtoupper($tokens[1]->stringValue());
         $args = array_slice($tokens, 2);
@@ -189,7 +189,7 @@ final class CommandParser
     private function parseLogin(Tag $tag, array $args): LoginCommand
     {
         if (count($args) < 2) {
-            throw new ParseException('LOGIN requires userid and password', ParseErrorCode::InvalidCommand);
+            throw new ParseException('LOGIN requires userid and password', ParseErrorCode::INVALID_COMMAND);
         }
         return new LoginCommand($tag, $args[0]->stringValue(), $args[1]->stringValue());
     }
@@ -200,7 +200,7 @@ final class CommandParser
     private function parseAuthenticate(Tag $tag, array $args): AuthenticateCommand
     {
         if ($args === []) {
-            throw new ParseException('AUTHENTICATE requires mechanism', ParseErrorCode::InvalidCommand);
+            throw new ParseException('AUTHENTICATE requires mechanism', ParseErrorCode::INVALID_COMMAND);
         }
         $mechanism = strtoupper($args[0]->stringValue());
         $initialResponse = count($args) > 1 ? $args[1]->stringValue() : null;
@@ -213,7 +213,7 @@ final class CommandParser
     private function parseSelect(Tag $tag, array $args, bool $readOnly): SelectCommand
     {
         if ($args === []) {
-            throw new ParseException('SELECT/EXAMINE requires mailbox', ParseErrorCode::InvalidCommand);
+            throw new ParseException('SELECT/EXAMINE requires mailbox', ParseErrorCode::INVALID_COMMAND);
         }
         $condstore = false;
         if (count($args) > 1 && $args[1]->isList()) {
@@ -232,7 +232,7 @@ final class CommandParser
     private function parseMailboxCommand(Tag $tag, string $name, array $args): MailboxCommand
     {
         if ($args === []) {
-            throw new ParseException($name . ' requires mailbox', ParseErrorCode::InvalidCommand);
+            throw new ParseException($name . ' requires mailbox', ParseErrorCode::INVALID_COMMAND);
         }
         return new MailboxCommand($tag, $name, $this->mailbox($args[0]->stringValue()));
     }
@@ -243,7 +243,7 @@ final class CommandParser
     private function parseRename(Tag $tag, array $args): RenameCommand
     {
         if (count($args) < 2) {
-            throw new ParseException('RENAME requires from and to mailbox', ParseErrorCode::InvalidCommand);
+            throw new ParseException('RENAME requires from and to mailbox', ParseErrorCode::INVALID_COMMAND);
         }
         return new RenameCommand($tag, $this->mailbox($args[0]->stringValue()), $this->mailbox($args[1]->stringValue()));
     }
@@ -287,7 +287,7 @@ final class CommandParser
     private function parseStatus(Tag $tag, array $args): StatusCommand
     {
         if (count($args) < 2) {
-            throw new ParseException('STATUS requires mailbox and attributes', ParseErrorCode::InvalidCommand);
+            throw new ParseException('STATUS requires mailbox and attributes', ParseErrorCode::INVALID_COMMAND);
         }
 
         $mailbox = $this->mailbox($args[0]->stringValue());
@@ -310,7 +310,7 @@ final class CommandParser
     private function parseAppend(Tag $tag, array $args): AppendCommand
     {
         if ($args === []) {
-            throw new ParseException('APPEND requires mailbox', ParseErrorCode::InvalidCommand);
+            throw new ParseException('APPEND requires mailbox', ParseErrorCode::INVALID_COMMAND);
         }
 
         $mailbox = $this->mailbox($args[0]->stringValue());
@@ -327,7 +327,7 @@ final class CommandParser
             $pos++;
         }
 
-        if (isset($args[$pos]) && $args[$pos]->type === TokenType::String_) {
+        if (isset($args[$pos]) && $args[$pos]->type === TokenType::STRING_) {
             $val = $args[$pos]->stringValue();
             if (preg_match('/^\d{1,2}-[A-Z][a-z]{2}-\d{4}/i', $val) === 1) {
                 $date = $val;
@@ -348,7 +348,7 @@ final class CommandParser
     private function parseFetch(Tag $tag, array $args, bool $isUid): FetchCommand
     {
         if (count($args) < 2) {
-            throw new ParseException('FETCH requires sequence-set and items', ParseErrorCode::InvalidCommand);
+            throw new ParseException('FETCH requires sequence-set and items', ParseErrorCode::INVALID_COMMAND);
         }
 
         $seqSet = SequenceSet::fromString($args[0]->stringValue());
@@ -356,7 +356,7 @@ final class CommandParser
         $macro = FetchMacro::tryFrom(strtoupper($args[1]->stringValue()));
         if ($macro !== null) {
             $items = array_map(
-                static fn(FetchAttribute $a): Token => new Token(TokenType::Atom, $a->value),
+                static fn(FetchAttribute $a): Token => new Token(TokenType::ATOM, $a->value),
                 $macro->expand(),
             );
         } else {
@@ -413,7 +413,7 @@ final class CommandParser
     private function parseStore(Tag $tag, array $args, bool $isUid): StoreCommand
     {
         if (count($args) < 3) {
-            throw new ParseException('STORE requires sequence-set, action, and flags', ParseErrorCode::InvalidCommand);
+            throw new ParseException('STORE requires sequence-set, action, and flags', ParseErrorCode::INVALID_COMMAND);
         }
 
         $seqSet = SequenceSet::fromString($args[0]->stringValue());
@@ -431,7 +431,7 @@ final class CommandParser
 
         $actionStr = strtoupper($args[$actionPos]->stringValue());
         $operation = StoreOperation::tryFrom($actionStr)
-            ?? throw new ParseException('Unknown STORE action ' . $actionStr, ParseErrorCode::InvalidCommand);
+            ?? throw new ParseException('Unknown STORE action ' . $actionStr, ParseErrorCode::INVALID_COMMAND);
 
         $flagTokens = isset($args[$actionPos + 1]) && $args[$actionPos + 1]->isList()
             ? $args[$actionPos + 1]->children
@@ -451,7 +451,7 @@ final class CommandParser
     private function parseCopyMove(Tag $tag, string $name, array $args, bool $isUid): CopyMoveCommand
     {
         if (count($args) < 2) {
-            throw new ParseException($name . ' requires sequence-set and mailbox', ParseErrorCode::InvalidCommand);
+            throw new ParseException($name . ' requires sequence-set and mailbox', ParseErrorCode::INVALID_COMMAND);
         }
         return new CopyMoveCommand(
             $tag,

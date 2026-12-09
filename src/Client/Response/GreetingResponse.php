@@ -23,16 +23,16 @@ readonly class GreetingResponse extends Response
 
     public function isOk(): bool
     {
-        return $this->status === GreetingStatus::Ok;
+        return $this->status === GreetingStatus::OK;
     }
 
     public function isPreAuth(): bool
     {
-        return $this->status === GreetingStatus::PreAuth;
+        return $this->status === GreetingStatus::PRE_AUTH;
     }
 
     public function isBye(): bool
     {
-        return $this->status === GreetingStatus::Bye;
+        return $this->status === GreetingStatus::BYE;
     }
 }

@@ -76,7 +76,7 @@ final class ServerClientTest extends TestCase
             $client->onData($r);
         }
         self::assertContains('TAGGED:' . $loginTag->value . ':OK', $log);
-        self::assertSame(ConnectionState::Authenticated, $server->state());
+        self::assertSame(ConnectionState::AUTHENTICATED, $server->state());
 
         // === Step 3: SELECT INBOX ===
         [$selectTag, $selectBytes] = $client->command()->select('INBOX');
@@ -85,7 +85,7 @@ final class ServerClientTest extends TestCase
             $client->onData($r);
         }
         self::assertContains('TAGGED:' . $selectTag->value . ':OK', $log);
-        self::assertSame(ConnectionState::Selected, $server->state());
+        self::assertSame(ConnectionState::SELECTED, $server->state());
 
         // === Step 4: NOOP ===
         [$noopTag, $noopBytes] = $client->command()->noop();
@@ -101,7 +101,7 @@ final class ServerClientTest extends TestCase
         foreach ($responses as $r) {
             $client->onData($r);
         }
-        self::assertSame(ConnectionState::Authenticated, $server->state());
+        self::assertSame(ConnectionState::AUTHENTICATED, $server->state());
 
         // === Step 6: LOGOUT ===
         [$logoutTag, $logoutBytes] = $client->command()->logout();
@@ -138,8 +138,8 @@ final class ServerClientTest extends TestCase
             $client->onData($r);
         }
 
-        self::assertSame(ResponseStatus::No, $loginResult);
-        self::assertSame(ConnectionState::NotAuthenticated, $server->state());
+        self::assertSame(ResponseStatus::NO, $loginResult);
+        self::assertSame(ConnectionState::NOT_AUTHENTICATED, $server->state());
     }
 
     #[Test]

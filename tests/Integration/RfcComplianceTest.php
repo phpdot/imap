@@ -49,20 +49,20 @@ final class RfcComplianceTest extends TestCase
         $input = "~{5}\r\nHello";
         $tokens = $this->tokenizer->tokenize($input);
         self::assertCount(1, $tokens);
-        self::assertSame(TokenType::Literal8, $tokens[0]->type);
+        self::assertSame(TokenType::LITERAL8, $tokens[0]->type);
         self::assertSame('Hello', $tokens[0]->value);
     }
 
     #[Test]
     public function literal8RoundTrip(): void
     {
-        $token = new Token(TokenType::Literal8, 'binary data');
+        $token = new Token(TokenType::LITERAL8, 'binary data');
         $wire = $this->compiler->compileToken($token);
         self::assertSame("~{11}\r\nbinary data", $wire);
 
         // Re-tokenize
         $tokens = $this->tokenizer->tokenize($wire);
-        self::assertSame(TokenType::Literal8, $tokens[0]->type);
+        self::assertSame(TokenType::LITERAL8, $tokens[0]->type);
         self::assertSame('binary data', $tokens[0]->stringValue());
     }
 
@@ -70,7 +70,7 @@ final class RfcComplianceTest extends TestCase
     public function literal8WithZeroLength(): void
     {
         $tokens = $this->tokenizer->tokenize("~{0}\r\n");
-        self::assertSame(TokenType::Literal8, $tokens[0]->type);
+        self::assertSame(TokenType::LITERAL8, $tokens[0]->type);
         self::assertSame('', $tokens[0]->stringValue());
     }
 

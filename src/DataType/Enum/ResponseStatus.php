@@ -13,7 +13,7 @@ namespace PHPdot\Mail\IMAP\DataType\Enum;
 
 enum ResponseStatus: string
 {
-    case Ok = 'OK';
-    case No = 'NO';
-    case Bad = 'BAD';
+    case OK = 'OK';
+    case NO = 'NO';
+    case BAD = 'BAD';
 }

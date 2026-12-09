@@ -28,23 +28,23 @@ readonly class SearchQuery
 
     public function isCompound(): bool
     {
-        return $this->key === SearchKey::Not
-            || $this->key === SearchKey::Or_
+        return $this->key === SearchKey::NOT
+            || $this->key === SearchKey::OR_
             || $this->children !== [];
     }
 
     public static function all(): self
     {
-        return new self(SearchKey::All);
+        return new self(SearchKey::ALL);
     }
 
     public static function not(self $child): self
     {
-        return new self(SearchKey::Not, children: [$child]);
+        return new self(SearchKey::NOT, children: [$child]);
     }
 
     public static function or_(self $left, self $right): self
     {
-        return new self(SearchKey::Or_, children: [$left, $right]);
+        return new self(SearchKey::OR_, children: [$left, $right]);
     }
 }

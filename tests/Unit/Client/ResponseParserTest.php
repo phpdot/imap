@@ -32,7 +32,7 @@ final class ResponseParserTest extends TestCase
         $parser = new ResponseParser();
         $response = $parser->parse('* OK IMAP4rev2 Server ready');
         self::assertInstanceOf(GreetingResponse::class, $response);
-        self::assertSame(GreetingStatus::Ok, $response->status);
+        self::assertSame(GreetingStatus::OK, $response->status);
         self::assertStringContainsString('Server ready', $response->responseText->text);
     }
 
@@ -42,7 +42,7 @@ final class ResponseParserTest extends TestCase
         $parser = new ResponseParser();
         $response = $parser->parse('* OK [CAPABILITY IMAP4rev2 AUTH=PLAIN] Server ready');
         self::assertInstanceOf(GreetingResponse::class, $response);
-        self::assertSame(ResponseCode::Capability, $response->responseText->code);
+        self::assertSame(ResponseCode::CAPABILITY, $response->responseText->code);
     }
 
     #[Test]
@@ -51,7 +51,7 @@ final class ResponseParserTest extends TestCase
         $parser = new ResponseParser();
         $response = $parser->parse('* PREAUTH Authenticated');
         self::assertInstanceOf(GreetingResponse::class, $response);
-        self::assertSame(GreetingStatus::PreAuth, $response->status);
+        self::assertSame(GreetingStatus::PRE_AUTH, $response->status);
     }
 
     // === TAGGED RESPONSES ===
@@ -64,7 +64,7 @@ final class ResponseParserTest extends TestCase
         $response = $parser->parse('A001 OK LOGIN completed');
         self::assertInstanceOf(TaggedResponse::class, $response);
         self::assertSame('A001', $response->tag->value);
-        self::assertSame(ResponseStatus::Ok, $response->status);
+        self::assertSame(ResponseStatus::OK, $response->status);
         self::assertStringContainsString('LOGIN completed', $response->responseText->text);
     }
 
@@ -76,7 +76,7 @@ final class ResponseParserTest extends TestCase
         $response = $parser->parse('A001 NO [AUTHENTICATIONFAILED] Invalid credentials');
         self::assertInstanceOf(TaggedResponse::class, $response);
         self::assertTrue($response->isNo());
-        self::assertSame(ResponseCode::AuthenticationFailed, $response->responseText->code);
+        self::assertSame(ResponseCode::AUTHENTICATION_FAILED, $response->responseText->code);
     }
 
     #[Test]
@@ -96,7 +96,7 @@ final class ResponseParserTest extends TestCase
         $parser->parse('* OK greeting');
         $response = $parser->parse('A002 OK [READ-WRITE] SELECT completed');
         self::assertInstanceOf(TaggedResponse::class, $response);
-        self::assertSame(ResponseCode::ReadWrite, $response->responseText->code);
+        self::assertSame(ResponseCode::READ_WRITE, $response->responseText->code);
     }
 
     #[Test]
@@ -106,7 +106,7 @@ final class ResponseParserTest extends TestCase
         $parser->parse('* OK greeting');
         $response = $parser->parse('A001 OK [APPENDUID 38505 4392] APPEND completed');
         self::assertInstanceOf(TaggedResponse::class, $response);
-        self::assertSame(ResponseCode::AppendUid, $response->responseText->code);
+        self::assertSame(ResponseCode::APPEND_UID, $response->responseText->code);
         self::assertSame(['38505', '4392'], $response->responseText->codeData);
     }
 

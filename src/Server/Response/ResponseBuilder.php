@@ -60,17 +60,17 @@ final class ResponseBuilder
 
     public function ok(Tag $tag, string $text = '', ResponseCode|null $code = null): string
     {
-        return $this->tagged($tag, ResponseStatus::Ok, $text, $code);
+        return $this->tagged($tag, ResponseStatus::OK, $text, $code);
     }
 
     public function no(Tag $tag, string $text = '', ResponseCode|null $code = null): string
     {
-        return $this->tagged($tag, ResponseStatus::No, $text, $code);
+        return $this->tagged($tag, ResponseStatus::NO, $text, $code);
     }
 
     public function bad(Tag $tag, string $text = '', ResponseCode|null $code = null): string
     {
-        return $this->tagged($tag, ResponseStatus::Bad, $text, $code);
+        return $this->tagged($tag, ResponseStatus::BAD, $text, $code);
     }
 
     public function untagged(string $content): string

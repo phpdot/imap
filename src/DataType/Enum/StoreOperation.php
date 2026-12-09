@@ -13,17 +13,17 @@ namespace PHPdot\Mail\IMAP\DataType\Enum;
 
 enum StoreOperation: string
 {
-    case Set = 'FLAGS';
-    case SetSilent = 'FLAGS.SILENT';
-    case Add = '+FLAGS';
-    case AddSilent = '+FLAGS.SILENT';
-    case Remove = '-FLAGS';
-    case RemoveSilent = '-FLAGS.SILENT';
+    case SET = 'FLAGS';
+    case SET_SILENT = 'FLAGS.SILENT';
+    case ADD = '+FLAGS';
+    case ADD_SILENT = '+FLAGS.SILENT';
+    case REMOVE = '-FLAGS';
+    case REMOVE_SILENT = '-FLAGS.SILENT';
 
     public function isSilent(): bool
     {
         return match ($this) {
-            self::SetSilent, self::AddSilent, self::RemoveSilent => true,
+            self::SET_SILENT, self::ADD_SILENT, self::REMOVE_SILENT => true,
             default => false,
         };
     }
@@ -31,9 +31,9 @@ enum StoreOperation: string
     public function action(): string
     {
         return match ($this) {
-            self::Set, self::SetSilent => 'set',
-            self::Add, self::AddSilent => 'add',
-            self::Remove, self::RemoveSilent => 'remove',
+            self::SET, self::SET_SILENT => 'set',
+            self::ADD, self::ADD_SILENT => 'add',
+            self::REMOVE, self::REMOVE_SILENT => 'remove',
         };
     }
 

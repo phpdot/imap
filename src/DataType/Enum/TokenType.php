@@ -13,14 +13,14 @@ namespace PHPdot\Mail\IMAP\DataType\Enum;
 
 enum TokenType: string
 {
-    case Atom = 'ATOM';
-    case String_ = 'STRING';
-    case Literal = 'LITERAL';
-    case Literal8 = 'LITERAL8';
-    case Number = 'NUMBER';
-    case Sequence = 'SEQUENCE';
-    case Partial = 'PARTIAL';
-    case List_ = 'LIST';
-    case Section = 'SECTION';
-    case Nil = 'NIL';
+    case ATOM = 'ATOM';
+    case STRING_ = 'STRING';
+    case LITERAL = 'LITERAL';
+    case LITERAL8 = 'LITERAL8';
+    case NUMBER = 'NUMBER';
+    case SEQUENCE = 'SEQUENCE';
+    case PARTIAL = 'PARTIAL';
+    case LIST_ = 'LIST';
+    case SECTION = 'SECTION';
+    case NIL = 'NIL';
 }

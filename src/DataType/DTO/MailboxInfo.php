@@ -34,25 +34,25 @@ readonly class MailboxInfo
 
     public function isSelectable(): bool
     {
-        return !$this->hasAttribute(MailboxAttribute::Noselect)
-            && !$this->hasAttribute(MailboxAttribute::NonExistent);
+        return !$this->hasAttribute(MailboxAttribute::NOSELECT)
+            && !$this->hasAttribute(MailboxAttribute::NON_EXISTENT);
     }
 
     public function hasChildren(): bool
     {
-        return $this->hasAttribute(MailboxAttribute::HasChildren);
+        return $this->hasAttribute(MailboxAttribute::HAS_CHILDREN);
     }
 
     public function specialUse(): MailboxAttribute|null
     {
         $specialUse = [
-            MailboxAttribute::All,
-            MailboxAttribute::Archive,
-            MailboxAttribute::Drafts,
-            MailboxAttribute::Flagged,
-            MailboxAttribute::Junk,
-            MailboxAttribute::Sent,
-            MailboxAttribute::Trash,
+            MailboxAttribute::ALL,
+            MailboxAttribute::ARCHIVE,
+            MailboxAttribute::DRAFTS,
+            MailboxAttribute::FLAGGED,
+            MailboxAttribute::JUNK,
+            MailboxAttribute::SENT,
+            MailboxAttribute::TRASH,
         ];
 
         foreach ($this->attributes as $attr) {

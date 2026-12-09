@@ -280,8 +280,8 @@ final class SessionViewTest extends TestCase
         $conn = $this->selected(new InMemoryNotifier(), [1], $handler);
         $conn->onData("a3 UID SEARCH 2:3 UID 100:* (SEEN FLAGGED)\r\n");
 
-        self::assertSame(SearchKey::SequenceSet, $queries[0]->key);
-        self::assertSame(SearchKey::Uid, $queries[1]->key);
+        self::assertSame(SearchKey::SEQUENCE_SET, $queries[0]->key);
+        self::assertSame(SearchKey::UID, $queries[1]->key);
 
         $matcher = new QueryMatcher();
         $message = [
@@ -297,13 +297,13 @@ final class SessionViewTest extends TestCase
 
         self::assertTrue($matcher->matches($queries[0], $message, 5, 200));
         self::assertTrue($matcher->matches($queries[1], $message, 5, 200));
-        self::assertFalse($matcher->matches(new SearchQuery(SearchKey::SequenceSet, '4:*'), $message, 5, 200));
-        self::assertFalse($matcher->matches(new SearchQuery(SearchKey::Uid, '1:99'), $message, 5, 200));
+        self::assertFalse($matcher->matches(new SearchQuery(SearchKey::SEQUENCE_SET, '4:*'), $message, 5, 200));
+        self::assertFalse($matcher->matches(new SearchQuery(SearchKey::UID, '1:99'), $message, 5, 200));
         // Parenthesized group is an AND of its children, not "everything".
         self::assertFalse($matcher->matches($queries[2], $message, 5, 200));
         // Dates compare by calendar day in the message's own timezone.
-        self::assertTrue($matcher->matches(new SearchQuery(SearchKey::On, '1-Oct-2026'), $message));
-        self::assertFalse($matcher->matches(new SearchQuery(SearchKey::Since, '2-Oct-2026'), $message));
+        self::assertTrue($matcher->matches(new SearchQuery(SearchKey::ON, '1-Oct-2026'), $message));
+        self::assertFalse($matcher->matches(new SearchQuery(SearchKey::SINCE, '2-Oct-2026'), $message));
     }
 
     #[Test]
@@ -398,8 +398,8 @@ final class SessionViewTest extends TestCase
         $handler = new ImapHandler();
         $handler->onSearch(static function (SearchEvent $event): void {
             $event->accept(match (true) {
-                $event->queries()[0]->key === SearchKey::Deleted => [],
-                $event->queries()[0]->key === SearchKey::Modseq => ['results' => [2, 4, 5], 'modseqs' => [30, 90, 70]],
+                $event->queries()[0]->key === SearchKey::DELETED => [],
+                $event->queries()[0]->key === SearchKey::MODSEQ => ['results' => [2, 4, 5], 'modseqs' => [30, 90, 70]],
                 default => [2, 4, 5],
             });
         });

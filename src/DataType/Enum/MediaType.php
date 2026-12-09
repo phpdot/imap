@@ -13,15 +13,15 @@ namespace PHPdot\Mail\IMAP\DataType\Enum;
 
 enum MediaType: string
 {
-    case Application = 'APPLICATION';
-    case Audio = 'AUDIO';
-    case Font = 'FONT';
-    case Image = 'IMAGE';
-    case Message = 'MESSAGE';
-    case Model = 'MODEL';
-    case Multipart = 'MULTIPART';
-    case Text = 'TEXT';
-    case Video = 'VIDEO';
+    case APPLICATION = 'APPLICATION';
+    case AUDIO = 'AUDIO';
+    case FONT = 'FONT';
+    case IMAGE = 'IMAGE';
+    case MESSAGE = 'MESSAGE';
+    case MODEL = 'MODEL';
+    case MULTIPART = 'MULTIPART';
+    case TEXT = 'TEXT';
+    case VIDEO = 'VIDEO';
 
     public static function tryFromCaseInsensitive(string $value): self|null
     {

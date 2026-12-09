@@ -143,9 +143,9 @@ final class ServerConnectionTest extends TestCase
         });
         $handler->onList(function (ListEvent $event, ConnectionContext $ctx): void {
             $event->accept([
-                new MailboxInfo(new Mailbox('INBOX'), '/', [MailboxAttribute::HasNoChildren]),
-                new MailboxInfo(new Mailbox('Sent'), '/', [MailboxAttribute::HasNoChildren, MailboxAttribute::Sent]),
-                new MailboxInfo(new Mailbox('Trash'), '/', [MailboxAttribute::HasNoChildren, MailboxAttribute::Trash]),
+                new MailboxInfo(new Mailbox('INBOX'), '/', [MailboxAttribute::HAS_NO_CHILDREN]),
+                new MailboxInfo(new Mailbox('Sent'), '/', [MailboxAttribute::HAS_NO_CHILDREN, MailboxAttribute::SENT]),
+                new MailboxInfo(new Mailbox('Trash'), '/', [MailboxAttribute::HAS_NO_CHILDREN, MailboxAttribute::TRASH]),
             ]);
         });
 

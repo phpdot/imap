@@ -13,47 +13,47 @@ namespace PHPdot\Mail\IMAP\DataType\Enum;
 
 enum SearchKey: string
 {
-    case All = 'ALL';
-    case Answered = 'ANSWERED';
-    case Bcc = 'BCC';
-    case Before = 'BEFORE';
-    case Body = 'BODY';
-    case Cc = 'CC';
-    case Deleted = 'DELETED';
-    case Draft = 'DRAFT';
-    case Flagged = 'FLAGGED';
-    case From = 'FROM';
-    case Header = 'HEADER';
-    case Keyword = 'KEYWORD';
-    case Larger = 'LARGER';
-    case New_ = 'NEW';
-    case Not = 'NOT';
-    case Old = 'OLD';
-    case On = 'ON';
-    case Or_ = 'OR';
-    case Recent = 'RECENT';
-    case Seen = 'SEEN';
-    case SentBefore = 'SENTBEFORE';
-    case SentOn = 'SENTON';
-    case SentSince = 'SENTSINCE';
-    case Since = 'SINCE';
-    case Smaller = 'SMALLER';
-    case Subject = 'SUBJECT';
-    case Text = 'TEXT';
-    case To = 'TO';
-    case Uid = 'UID';
-    case Unanswered = 'UNANSWERED';
-    case Undeleted = 'UNDELETED';
-    case Undraft = 'UNDRAFT';
-    case Unflagged = 'UNFLAGGED';
-    case Unkeyword = 'UNKEYWORD';
-    case Unseen = 'UNSEEN';
-    case Modseq = 'MODSEQ';
+    case ALL = 'ALL';
+    case ANSWERED = 'ANSWERED';
+    case BCC = 'BCC';
+    case BEFORE = 'BEFORE';
+    case BODY = 'BODY';
+    case CC = 'CC';
+    case DELETED = 'DELETED';
+    case DRAFT = 'DRAFT';
+    case FLAGGED = 'FLAGGED';
+    case FROM = 'FROM';
+    case HEADER = 'HEADER';
+    case KEYWORD = 'KEYWORD';
+    case LARGER = 'LARGER';
+    case NEW_ = 'NEW';
+    case NOT = 'NOT';
+    case OLD = 'OLD';
+    case ON = 'ON';
+    case OR_ = 'OR';
+    case RECENT = 'RECENT';
+    case SEEN = 'SEEN';
+    case SENT_BEFORE = 'SENTBEFORE';
+    case SENT_ON = 'SENTON';
+    case SENT_SINCE = 'SENTSINCE';
+    case SINCE = 'SINCE';
+    case SMALLER = 'SMALLER';
+    case SUBJECT = 'SUBJECT';
+    case TEXT = 'TEXT';
+    case TO = 'TO';
+    case UID = 'UID';
+    case UNANSWERED = 'UNANSWERED';
+    case UNDELETED = 'UNDELETED';
+    case UNDRAFT = 'UNDRAFT';
+    case UNFLAGGED = 'UNFLAGGED';
+    case UNKEYWORD = 'UNKEYWORD';
+    case UNSEEN = 'UNSEEN';
+    case MODSEQ = 'MODSEQ';
 
     /**
      * A bare sequence-set search key (RFC 3501 §6.4.4 `<sequence set>`):
      * message sequence numbers, as opposed to `UID <sequence set>`.
      * Not a wire keyword — the parser produces it, clients never send it.
      */
-    case SequenceSet = 'SEQUENCE-SET';
+    case SEQUENCE_SET = 'SEQUENCE-SET';
 }

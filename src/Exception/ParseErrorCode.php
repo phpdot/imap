@@ -13,18 +13,18 @@ namespace PHPdot\Mail\IMAP\Exception;
 
 enum ParseErrorCode: string
 {
-    case UnexpectedToken = 'UNEXPECTED_TOKEN';
-    case UnterminatedString = 'UNTERMINATED_STRING';
-    case UnterminatedList = 'UNTERMINATED_LIST';
-    case UnterminatedSection = 'UNTERMINATED_SECTION';
-    case UnterminatedLiteral = 'UNTERMINATED_LITERAL';
-    case InvalidLiteralSize = 'INVALID_LITERAL_SIZE';
-    case MaxDepthExceeded = 'MAX_DEPTH_EXCEEDED';
-    case InvalidSequenceSet = 'INVALID_SEQUENCE_SET';
-    case InvalidPartial = 'INVALID_PARTIAL';
-    case InvalidDate = 'INVALID_DATE';
-    case UnexpectedEndOfInput = 'UNEXPECTED_END_OF_INPUT';
-    case InvalidCommand = 'INVALID_COMMAND';
-    case InvalidResponse = 'INVALID_RESPONSE';
-    case InvalidCharacter = 'INVALID_CHARACTER';
+    case UNEXPECTED_TOKEN = 'UNEXPECTED_TOKEN';
+    case UNTERMINATED_STRING = 'UNTERMINATED_STRING';
+    case UNTERMINATED_LIST = 'UNTERMINATED_LIST';
+    case UNTERMINATED_SECTION = 'UNTERMINATED_SECTION';
+    case UNTERMINATED_LITERAL = 'UNTERMINATED_LITERAL';
+    case INVALID_LITERAL_SIZE = 'INVALID_LITERAL_SIZE';
+    case MAX_DEPTH_EXCEEDED = 'MAX_DEPTH_EXCEEDED';
+    case INVALID_SEQUENCE_SET = 'INVALID_SEQUENCE_SET';
+    case INVALID_PARTIAL = 'INVALID_PARTIAL';
+    case INVALID_DATE = 'INVALID_DATE';
+    case UNEXPECTED_END_OF_INPUT = 'UNEXPECTED_END_OF_INPUT';
+    case INVALID_COMMAND = 'INVALID_COMMAND';
+    case INVALID_RESPONSE = 'INVALID_RESPONSE';
+    case INVALID_CHARACTER = 'INVALID_CHARACTER';
 }

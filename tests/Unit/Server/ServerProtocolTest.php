@@ -43,7 +43,7 @@ final class ServerProtocolTest extends TestCase
         $responses = $server->onData("A001 LOGIN user pass\r\n");
         self::assertCount(1, $responses);
         self::assertStringContainsString('A001 OK', $responses[0]);
-        self::assertSame(ConnectionState::Authenticated, $server->state());
+        self::assertSame(ConnectionState::AUTHENTICATED, $server->state());
     }
 
     #[Test]
@@ -56,7 +56,7 @@ final class ServerProtocolTest extends TestCase
 
         $responses = $server->onData("A001 LOGIN user wrong\r\n");
         self::assertStringContainsString('A001 NO', $responses[0]);
-        self::assertSame(ConnectionState::NotAuthenticated, $server->state());
+        self::assertSame(ConnectionState::NOT_AUTHENTICATED, $server->state());
     }
 
     #[Test]
@@ -100,19 +100,19 @@ final class ServerProtocolTest extends TestCase
         $server->on(SelectEvent::class, fn(SelectEvent $e) => $e->accept());
         $server->on(SimpleEvent::class, fn(SimpleEvent $e) => $e->accept());
 
-        self::assertSame(ConnectionState::NotAuthenticated, $server->state());
+        self::assertSame(ConnectionState::NOT_AUTHENTICATED, $server->state());
 
         $server->onData("A001 LOGIN user pass\r\n");
-        self::assertSame(ConnectionState::Authenticated, $server->state());
+        self::assertSame(ConnectionState::AUTHENTICATED, $server->state());
 
         $server->onData("A002 SELECT INBOX\r\n");
-        self::assertSame(ConnectionState::Selected, $server->state());
+        self::assertSame(ConnectionState::SELECTED, $server->state());
 
         $server->onData("A003 CLOSE\r\n");
-        self::assertSame(ConnectionState::Authenticated, $server->state());
+        self::assertSame(ConnectionState::AUTHENTICATED, $server->state());
 
         $server->onData("A004 LOGOUT\r\n");
-        self::assertSame(ConnectionState::Logout, $server->state());
+        self::assertSame(ConnectionState::LOGOUT, $server->state());
     }
 
     #[Test]

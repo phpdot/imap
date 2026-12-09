@@ -23,7 +23,7 @@ final class StateMachineTest extends TestCase
     public function initialStateNotAuthenticated(): void
     {
         $sm = new StateMachine();
-        self::assertSame(ConnectionState::NotAuthenticated, $sm->state());
+        self::assertSame(ConnectionState::NOT_AUTHENTICATED, $sm->state());
     }
 
     #[Test]
@@ -57,13 +57,13 @@ final class StateMachineTest extends TestCase
     {
         $sm = new StateMachine();
         $sm->applySuccessTransition('LOGIN');
-        self::assertSame(ConnectionState::Authenticated, $sm->state());
+        self::assertSame(ConnectionState::AUTHENTICATED, $sm->state());
     }
 
     #[Test]
     public function authenticatedAllowsAuthCommands(): void
     {
-        $sm = new StateMachine(ConnectionState::Authenticated);
+        $sm = new StateMachine(ConnectionState::AUTHENTICATED);
         self::assertTrue($sm->isCommandAllowed('SELECT'));
         self::assertTrue($sm->isCommandAllowed('LIST'));
         self::assertTrue($sm->isCommandAllowed('CREATE'));
@@ -74,7 +74,7 @@ final class StateMachineTest extends TestCase
     #[Test]
     public function authenticatedBlocksSelectedCommands(): void
     {
-        $sm = new StateMachine(ConnectionState::Authenticated);
+        $sm = new StateMachine(ConnectionState::AUTHENTICATED);
         self::assertFalse($sm->isCommandAllowed('FETCH'));
         self::assertFalse($sm->isCommandAllowed('STORE'));
         self::assertFalse($sm->isCommandAllowed('EXPUNGE'));
@@ -83,22 +83,22 @@ final class StateMachineTest extends TestCase
     #[Test]
     public function authenticatedBlocksNonAuthCommands(): void
     {
-        $sm = new StateMachine(ConnectionState::Authenticated);
+        $sm = new StateMachine(ConnectionState::AUTHENTICATED);
         self::assertFalse($sm->isCommandAllowed('LOGIN'));
     }
 
     #[Test]
     public function selectTransitionsToSelected(): void
     {
-        $sm = new StateMachine(ConnectionState::Authenticated);
+        $sm = new StateMachine(ConnectionState::AUTHENTICATED);
         $sm->applySuccessTransition('SELECT');
-        self::assertSame(ConnectionState::Selected, $sm->state());
+        self::assertSame(ConnectionState::SELECTED, $sm->state());
     }
 
     #[Test]
     public function selectedAllowsEverythingExceptNonAuth(): void
     {
-        $sm = new StateMachine(ConnectionState::Selected);
+        $sm = new StateMachine(ConnectionState::SELECTED);
         self::assertTrue($sm->isCommandAllowed('FETCH'));
         self::assertTrue($sm->isCommandAllowed('STORE'));
         self::assertTrue($sm->isCommandAllowed('SEARCH'));
@@ -113,31 +113,31 @@ final class StateMachineTest extends TestCase
     #[Test]
     public function closeTransitionsToAuthenticated(): void
     {
-        $sm = new StateMachine(ConnectionState::Selected);
+        $sm = new StateMachine(ConnectionState::SELECTED);
         $sm->applySuccessTransition('CLOSE');
-        self::assertSame(ConnectionState::Authenticated, $sm->state());
+        self::assertSame(ConnectionState::AUTHENTICATED, $sm->state());
     }
 
     #[Test]
     public function unselectTransitionsToAuthenticated(): void
     {
-        $sm = new StateMachine(ConnectionState::Selected);
+        $sm = new StateMachine(ConnectionState::SELECTED);
         $sm->applySuccessTransition('UNSELECT');
-        self::assertSame(ConnectionState::Authenticated, $sm->state());
+        self::assertSame(ConnectionState::AUTHENTICATED, $sm->state());
     }
 
     #[Test]
     public function logoutTransitionsToLogout(): void
     {
-        $sm = new StateMachine(ConnectionState::Authenticated);
+        $sm = new StateMachine(ConnectionState::AUTHENTICATED);
         $sm->applySuccessTransition('LOGOUT');
-        self::assertSame(ConnectionState::Logout, $sm->state());
+        self::assertSame(ConnectionState::LOGOUT, $sm->state());
     }
 
     #[Test]
     public function logoutStateBlocksEverything(): void
     {
-        $sm = new StateMachine(ConnectionState::Logout);
+        $sm = new StateMachine(ConnectionState::LOGOUT);
         $this->expectException(StateException::class);
         $sm->assertCommandAllowed('NOOP');
     }
@@ -161,28 +161,28 @@ final class StateMachineTest extends TestCase
     public function fullSessionFlow(): void
     {
         $sm = new StateMachine();
-        self::assertSame(ConnectionState::NotAuthenticated, $sm->state());
+        self::assertSame(ConnectionState::NOT_AUTHENTICATED, $sm->state());
 
         $sm->applySuccessTransition('LOGIN');
-        self::assertSame(ConnectionState::Authenticated, $sm->state());
+        self::assertSame(ConnectionState::AUTHENTICATED, $sm->state());
 
         $sm->applySuccessTransition('SELECT');
-        self::assertSame(ConnectionState::Selected, $sm->state());
+        self::assertSame(ConnectionState::SELECTED, $sm->state());
 
         $sm->applySuccessTransition('CLOSE');
-        self::assertSame(ConnectionState::Authenticated, $sm->state());
+        self::assertSame(ConnectionState::AUTHENTICATED, $sm->state());
 
         $sm->applySuccessTransition('SELECT');
-        self::assertSame(ConnectionState::Selected, $sm->state());
+        self::assertSame(ConnectionState::SELECTED, $sm->state());
 
         $sm->applySuccessTransition('LOGOUT');
-        self::assertSame(ConnectionState::Logout, $sm->state());
+        self::assertSame(ConnectionState::LOGOUT, $sm->state());
     }
 
     #[Test]
     public function uidCommandsAllowedInSelected(): void
     {
-        $sm = new StateMachine(ConnectionState::Selected);
+        $sm = new StateMachine(ConnectionState::SELECTED);
         self::assertTrue($sm->isCommandAllowed('UID FETCH'));
         self::assertTrue($sm->isCommandAllowed('UID STORE'));
         self::assertTrue($sm->isCommandAllowed('UID COPY'));
@@ -195,7 +195,7 @@ final class StateMachineTest extends TestCase
     public function customCommandRegistration(): void
     {
         $sm = new StateMachine();
-        $sm->registry()->register('XCUSTOM', \PHPdot\Mail\IMAP\DataType\Enum\CommandGroup::Any);
+        $sm->registry()->register('XCUSTOM', \PHPdot\Mail\IMAP\DataType\Enum\CommandGroup::ANY);
         self::assertTrue($sm->isCommandAllowed('XCUSTOM'));
     }
 }

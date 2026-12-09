@@ -13,9 +13,9 @@ namespace PHPdot\Mail\IMAP\DataType\Enum;
 
 enum SectionText: string
 {
-    case Header = 'HEADER';
-    case HeaderFields = 'HEADER.FIELDS';
-    case HeaderFieldsNot = 'HEADER.FIELDS.NOT';
-    case Text = 'TEXT';
-    case Mime = 'MIME';
+    case HEADER = 'HEADER';
+    case HEADER_FIELDS = 'HEADER.FIELDS';
+    case HEADER_FIELDS_NOT = 'HEADER.FIELDS.NOT';
+    case TEXT = 'TEXT';
+    case MIME = 'MIME';
 }

@@ -25,7 +25,7 @@ final class StateMachine
     private readonly CommandRegistry $registry;
 
     public function __construct(
-        ConnectionState $initialState = ConnectionState::NotAuthenticated,
+        ConnectionState $initialState = ConnectionState::NOT_AUTHENTICATED,
         CommandRegistry|null $registry = null,
     ) {
         $this->state = $initialState;
@@ -51,7 +51,7 @@ final class StateMachine
      */
     public function assertCommandAllowed(string $command): void
     {
-        if ($this->state === ConnectionState::Logout) {
+        if ($this->state === ConnectionState::LOGOUT) {
             throw new StateException(
                 sprintf('Connection is in Logout state, no commands accepted'),
             );
@@ -81,7 +81,7 @@ final class StateMachine
      */
     public function authenticated(): void
     {
-        $this->state = ConnectionState::Authenticated;
+        $this->state = ConnectionState::AUTHENTICATED;
     }
 
     /**
@@ -89,7 +89,7 @@ final class StateMachine
      */
     public function selected(): void
     {
-        $this->state = ConnectionState::Selected;
+        $this->state = ConnectionState::SELECTED;
     }
 
     /**
@@ -97,7 +97,7 @@ final class StateMachine
      */
     public function deselected(): void
     {
-        $this->state = ConnectionState::Authenticated;
+        $this->state = ConnectionState::AUTHENTICATED;
     }
 
     /**
@@ -105,7 +105,7 @@ final class StateMachine
      */
     public function logout(): void
     {
-        $this->state = ConnectionState::Logout;
+        $this->state = ConnectionState::LOGOUT;
     }
 
     /**

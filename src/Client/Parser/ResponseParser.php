@@ -99,7 +99,7 @@ final class ResponseParser
         if ($spacePos === false) {
             return new TaggedResponse(
                 new Tag($line),
-                ResponseStatus::Bad,
+                ResponseStatus::BAD,
                 new ResponseText(text: 'Unparseable response'),
             );
         }
@@ -114,7 +114,7 @@ final class ResponseParser
         $status = ResponseStatus::tryFrom(strtoupper($statusStr));
 
         if ($status === null) {
-            return new TaggedResponse($tag, ResponseStatus::Bad, new ResponseText(text: $rest));
+            return new TaggedResponse($tag, ResponseStatus::BAD, new ResponseText(text: $rest));
         }
 
         $text = $statusSpacePos !== false ? substr($rest, $statusSpacePos + 1) : '';

@@ -25,16 +25,16 @@ readonly class TaggedResponse extends Response
 
     public function isOk(): bool
     {
-        return $this->status === ResponseStatus::Ok;
+        return $this->status === ResponseStatus::OK;
     }
 
     public function isNo(): bool
     {
-        return $this->status === ResponseStatus::No;
+        return $this->status === ResponseStatus::NO;
     }
 
     public function isBad(): bool
     {
-        return $this->status === ResponseStatus::Bad;
+        return $this->status === ResponseStatus::BAD;
     }
 }

@@ -117,65 +117,65 @@ final class CompilerTest extends TestCase
     #[Test]
     public function compileAtomToken(): void
     {
-        $token = new Token(TokenType::Atom, 'INBOX');
+        $token = new Token(TokenType::ATOM, 'INBOX');
         self::assertSame('INBOX', $this->compiler->compileToken($token));
     }
 
     #[Test]
     public function compileNilToken(): void
     {
-        $token = new Token(TokenType::Nil);
+        $token = new Token(TokenType::NIL);
         self::assertSame('NIL', $this->compiler->compileToken($token));
     }
 
     #[Test]
     public function compileNumberToken(): void
     {
-        $token = new Token(TokenType::Number, 42);
+        $token = new Token(TokenType::NUMBER, 42);
         self::assertSame('42', $this->compiler->compileToken($token));
     }
 
     #[Test]
     public function compileStringToken(): void
     {
-        $token = new Token(TokenType::String_, 'hello world');
+        $token = new Token(TokenType::STRING_, 'hello world');
         self::assertSame('"hello world"', $this->compiler->compileToken($token));
     }
 
     #[Test]
     public function compileLiteralToken(): void
     {
-        $token = new Token(TokenType::Literal, 'Hello');
+        $token = new Token(TokenType::LITERAL, 'Hello');
         self::assertSame("{5}\r\nHello", $this->compiler->compileToken($token));
     }
 
     #[Test]
     public function compileSequenceToken(): void
     {
-        $token = new Token(TokenType::Sequence, '1:*');
+        $token = new Token(TokenType::SEQUENCE, '1:*');
         self::assertSame('1:*', $this->compiler->compileToken($token));
     }
 
     #[Test]
     public function compileSectionToken(): void
     {
-        $token = new Token(TokenType::Section, 'HEADER');
+        $token = new Token(TokenType::SECTION, 'HEADER');
         self::assertSame('[HEADER]', $this->compiler->compileToken($token));
     }
 
     #[Test]
     public function compilePartialToken(): void
     {
-        $token = new Token(TokenType::Partial, '0.1024');
+        $token = new Token(TokenType::PARTIAL, '0.1024');
         self::assertSame('<0.1024>', $this->compiler->compileToken($token));
     }
 
     #[Test]
     public function compileListToken(): void
     {
-        $token = new Token(TokenType::List_, null, [
-            new Token(TokenType::Atom, '\\Seen'),
-            new Token(TokenType::Atom, '\\Flagged'),
+        $token = new Token(TokenType::LIST_, null, [
+            new Token(TokenType::ATOM, '\\Seen'),
+            new Token(TokenType::ATOM, '\\Flagged'),
         ]);
         self::assertSame('(\\Seen \\Flagged)', $this->compiler->compileToken($token));
     }
@@ -183,12 +183,12 @@ final class CompilerTest extends TestCase
     #[Test]
     public function compileNestedListToken(): void
     {
-        $token = new Token(TokenType::List_, null, [
-            new Token(TokenType::List_, null, [
-                new Token(TokenType::Atom, 'a'),
-                new Token(TokenType::Atom, 'b'),
+        $token = new Token(TokenType::LIST_, null, [
+            new Token(TokenType::LIST_, null, [
+                new Token(TokenType::ATOM, 'a'),
+                new Token(TokenType::ATOM, 'b'),
             ]),
-            new Token(TokenType::Atom, 'c'),
+            new Token(TokenType::ATOM, 'c'),
         ]);
         self::assertSame('((a b) c)', $this->compiler->compileToken($token));
     }

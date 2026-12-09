@@ -24,7 +24,7 @@ readonly class BodyStructurePart
         public BodyFieldParams|null $params = null,
         public string|null $id = null,
         public string|null $description = null,
-        public ContentEncoding $encoding = ContentEncoding::SevenBit,
+        public ContentEncoding $encoding = ContentEncoding::SEVEN_BIT,
         public int $size = 0,
         public int|null $lines = null,
         public string|null $md5 = null,

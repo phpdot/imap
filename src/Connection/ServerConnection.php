@@ -702,7 +702,7 @@ final class ServerConnection
 
             $unknown = array_diff($event->returnOptions(), ['MIN', 'MAX', 'ALL', 'COUNT']);
             if ($unknown !== []) {
-                $event->reject('Unsupported SEARCH RETURN option ' . implode(' ', $unknown), \PHPdot\Mail\IMAP\DataType\Enum\ResponseStatus::Bad);
+                $event->reject('Unsupported SEARCH RETURN option ' . implode(' ', $unknown), \PHPdot\Mail\IMAP\DataType\Enum\ResponseStatus::BAD);
                 return;
             }
 

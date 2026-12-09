@@ -32,12 +32,12 @@ readonly class Section implements \Stringable
 
     public static function header(): self
     {
-        return new self(text: SectionText::Header);
+        return new self(text: SectionText::HEADER);
     }
 
     public static function text(): self
     {
-        return new self(text: SectionText::Text);
+        return new self(text: SectionText::TEXT);
     }
 
     /**
@@ -46,7 +46,7 @@ readonly class Section implements \Stringable
     public static function headerFields(array $fields): self
     {
         return new self(
-            text: SectionText::HeaderFields,
+            text: SectionText::HEADER_FIELDS,
             headerList: $fields,
         );
     }
@@ -57,7 +57,7 @@ readonly class Section implements \Stringable
     public static function headerFieldsNot(array $fields): self
     {
         return new self(
-            text: SectionText::HeaderFieldsNot,
+            text: SectionText::HEADER_FIELDS_NOT,
             headerList: $fields,
         );
     }

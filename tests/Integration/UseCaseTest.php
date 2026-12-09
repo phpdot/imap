@@ -96,12 +96,12 @@ final class UseCaseTest extends TestCase
         // Login
         [$tag, $bytes] = $this->client->command()->login('user', 'pass');
         $this->sendToServer($bytes);
-        self::assertSame(ConnectionState::Authenticated, $this->server->state());
+        self::assertSame(ConnectionState::AUTHENTICATED, $this->server->state());
 
         // Select
         [$tag, $bytes] = $this->client->command()->select('INBOX');
         $this->sendToServer($bytes);
-        self::assertSame(ConnectionState::Selected, $this->server->state());
+        self::assertSame(ConnectionState::SELECTED, $this->server->state());
 
         // Fetch
         [$tag, $bytes] = $this->client->command()->uidFetch('1:*', '(FLAGS ENVELOPE)');
@@ -134,7 +134,7 @@ final class UseCaseTest extends TestCase
         [$tag, $bytes] = $this->client->command()->authenticate('XOAUTH2', $token);
         $this->sendToServer($bytes);
 
-        self::assertSame(ConnectionState::Authenticated, $this->server->state());
+        self::assertSame(ConnectionState::AUTHENTICATED, $this->server->state());
     }
 
     // ============================================================
@@ -533,8 +533,8 @@ final class UseCaseTest extends TestCase
         $this->server->on(LoginEvent::class, function (LoginEvent $e): void {
             $e->reject(
                 'Invalid credentials',
-                ResponseStatus::No,
-                \PHPdot\Mail\IMAP\DataType\Enum\ResponseCode::AuthenticationFailed,
+                ResponseStatus::NO,
+                \PHPdot\Mail\IMAP\DataType\Enum\ResponseCode::AUTHENTICATION_FAILED,
             );
         });
 
@@ -544,7 +544,7 @@ final class UseCaseTest extends TestCase
         $this->sendToServer($bytes);
 
         self::assertContains('TAGGED:NO', $this->clientLog);
-        self::assertSame(ConnectionState::NotAuthenticated, $this->server->state());
+        self::assertSame(ConnectionState::NOT_AUTHENTICATED, $this->server->state());
     }
 
     // ============================================================

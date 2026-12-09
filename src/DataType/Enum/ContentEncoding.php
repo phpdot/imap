@@ -13,11 +13,11 @@ namespace PHPdot\Mail\IMAP\DataType\Enum;
 
 enum ContentEncoding: string
 {
-    case SevenBit = '7BIT';
-    case EightBit = '8BIT';
-    case Binary = 'BINARY';
-    case Base64 = 'BASE64';
-    case QuotedPrintable = 'QUOTED-PRINTABLE';
+    case SEVEN_BIT = '7BIT';
+    case EIGHT_BIT = '8BIT';
+    case BINARY = 'BINARY';
+    case BASE64 = 'BASE64';
+    case QUOTED_PRINTABLE = 'QUOTED-PRINTABLE';
 
     public static function tryFromCaseInsensitive(string $value): self|null
     {

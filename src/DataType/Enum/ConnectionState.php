@@ -13,8 +13,8 @@ namespace PHPdot\Mail\IMAP\DataType\Enum;
 
 enum ConnectionState: string
 {
-    case NotAuthenticated = 'NOT_AUTHENTICATED';
-    case Authenticated = 'AUTHENTICATED';
-    case Selected = 'SELECTED';
-    case Logout = 'LOGOUT';
+    case NOT_AUTHENTICATED = 'NOT_AUTHENTICATED';
+    case AUTHENTICATED = 'AUTHENTICATED';
+    case SELECTED = 'SELECTED';
+    case LOGOUT = 'LOGOUT';
 }

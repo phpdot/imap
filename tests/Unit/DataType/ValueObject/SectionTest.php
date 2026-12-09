@@ -64,14 +64,14 @@ final class SectionTest extends TestCase
     #[Test]
     public function partWithMime(): void
     {
-        $s = Section::part([1, 2], SectionText::Mime);
+        $s = Section::part([1, 2], SectionText::MIME);
         self::assertSame('[1.2.MIME]', (string) $s);
     }
 
     #[Test]
     public function partWithText(): void
     {
-        $s = Section::part([1], SectionText::Text);
+        $s = Section::part([1], SectionText::TEXT);
         self::assertSame('[1.TEXT]', (string) $s);
     }
 }

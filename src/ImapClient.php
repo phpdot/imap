@@ -514,7 +514,7 @@ final class ImapClient
         if (!$tagged->isOk()) {
             throw new RuntimeException('APPEND failed: ' . $tagged->responseText->text);
         }
-        if ($tagged->responseText->code === ResponseCode::AppendUid && count($tagged->responseText->codeData) >= 2) {
+        if ($tagged->responseText->code === ResponseCode::APPEND_UID && count($tagged->responseText->codeData) >= 2) {
             return (int) $tagged->responseText->codeData[1];
         }
         return null;
@@ -957,7 +957,7 @@ final class ImapClient
             uidValidity: $this->protocol->lastUidValidity() ?? 0,
             uidNext: $this->protocol->lastUidNext() ?? 0,
             highestModseq: $this->protocol->lastHighestModseq(),
-            readWrite: $tagged->responseText->code === ResponseCode::ReadWrite,
+            readWrite: $tagged->responseText->code === ResponseCode::READ_WRITE,
         );
     }
 

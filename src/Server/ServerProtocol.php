@@ -150,7 +150,7 @@ final class ServerProtocol
             return [];
         }
 
-        $this->lineParser->setMaxLiteralSize($this->stateMachine->state() === ConnectionState::NotAuthenticated
+        $this->lineParser->setMaxLiteralSize($this->stateMachine->state() === ConnectionState::NOT_AUTHENTICATED
             ? min(self::PRE_AUTH_LITERAL_BYTES, $this->maxLiteralBytes > 0 ? $this->maxLiteralBytes : PHP_INT_MAX)
             : $this->maxLiteralBytes);
 
@@ -508,6 +508,6 @@ final class ServerProtocol
 
     public function isLoggedOut(): bool
     {
-        return $this->stateMachine->state() === ConnectionState::Logout;
+        return $this->stateMachine->state() === ConnectionState::LOGOUT;
     }
 }

@@ -13,25 +13,25 @@ namespace PHPdot\Mail\IMAP\DataType\Enum;
 
 enum MailboxAttribute: string
 {
-    case NonExistent = '\\NonExistent';
-    case Noselect = '\\Noselect';
-    case Marked = '\\Marked';
-    case Unmarked = '\\Unmarked';
+    case NON_EXISTENT = '\\NonExistent';
+    case NOSELECT = '\\Noselect';
+    case MARKED = '\\Marked';
+    case UNMARKED = '\\Unmarked';
 
-    case HasChildren = '\\HasChildren';
-    case HasNoChildren = '\\HasNoChildren';
+    case HAS_CHILDREN = '\\HasChildren';
+    case HAS_NO_CHILDREN = '\\HasNoChildren';
 
-    case Noinferiors = '\\Noinferiors';
-    case Subscribed = '\\Subscribed';
-    case Remote = '\\Remote';
+    case NOINFERIORS = '\\Noinferiors';
+    case SUBSCRIBED = '\\Subscribed';
+    case REMOTE = '\\Remote';
 
-    case All = '\\All';
-    case Archive = '\\Archive';
-    case Drafts = '\\Drafts';
-    case Flagged = '\\Flagged';
-    case Junk = '\\Junk';
-    case Sent = '\\Sent';
-    case Trash = '\\Trash';
+    case ALL = '\\All';
+    case ARCHIVE = '\\Archive';
+    case DRAFTS = '\\Drafts';
+    case FLAGGED = '\\Flagged';
+    case JUNK = '\\Junk';
+    case SENT = '\\Sent';
+    case TRASH = '\\Trash';
 
     public static function tryFromCaseInsensitive(string $value): self|null
     {

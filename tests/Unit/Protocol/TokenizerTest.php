@@ -33,7 +33,7 @@ final class TokenizerTest extends TestCase
     {
         $tokens = $this->tokenizer->tokenize('CAPABILITY');
         self::assertCount(1, $tokens);
-        self::assertSame(TokenType::Atom, $tokens[0]->type);
+        self::assertSame(TokenType::ATOM, $tokens[0]->type);
         self::assertSame('CAPABILITY', $tokens[0]->value);
     }
 
@@ -51,7 +51,7 @@ final class TokenizerTest extends TestCase
     {
         $tokens = $this->tokenizer->tokenize('\\Seen');
         self::assertCount(1, $tokens);
-        self::assertSame(TokenType::Atom, $tokens[0]->type);
+        self::assertSame(TokenType::ATOM, $tokens[0]->type);
         self::assertSame('\\Seen', $tokens[0]->value);
     }
 
@@ -62,7 +62,7 @@ final class TokenizerTest extends TestCase
     {
         $tokens = $this->tokenizer->tokenize('NIL');
         self::assertCount(1, $tokens);
-        self::assertSame(TokenType::Nil, $tokens[0]->type);
+        self::assertSame(TokenType::NIL, $tokens[0]->type);
         self::assertNull($tokens[0]->value);
         self::assertTrue($tokens[0]->isNil());
     }
@@ -71,10 +71,10 @@ final class TokenizerTest extends TestCase
     public function parsesNilCaseInsensitive(): void
     {
         $tokens = $this->tokenizer->tokenize('nil');
-        self::assertSame(TokenType::Nil, $tokens[0]->type);
+        self::assertSame(TokenType::NIL, $tokens[0]->type);
 
         $tokens = $this->tokenizer->tokenize('Nil');
-        self::assertSame(TokenType::Nil, $tokens[0]->type);
+        self::assertSame(TokenType::NIL, $tokens[0]->type);
     }
 
     // === NUMBERS ===
@@ -84,7 +84,7 @@ final class TokenizerTest extends TestCase
     {
         $tokens = $this->tokenizer->tokenize('172');
         self::assertCount(1, $tokens);
-        self::assertSame(TokenType::Number, $tokens[0]->type);
+        self::assertSame(TokenType::NUMBER, $tokens[0]->type);
         self::assertSame(172, $tokens[0]->value);
     }
 
@@ -92,7 +92,7 @@ final class TokenizerTest extends TestCase
     public function parsesZero(): void
     {
         $tokens = $this->tokenizer->tokenize('0');
-        self::assertSame(TokenType::Number, $tokens[0]->type);
+        self::assertSame(TokenType::NUMBER, $tokens[0]->type);
         self::assertSame(0, $tokens[0]->value);
     }
 
@@ -103,7 +103,7 @@ final class TokenizerTest extends TestCase
     {
         $tokens = $this->tokenizer->tokenize('"hello world"');
         self::assertCount(1, $tokens);
-        self::assertSame(TokenType::String_, $tokens[0]->type);
+        self::assertSame(TokenType::STRING_, $tokens[0]->type);
         self::assertSame('hello world', $tokens[0]->value);
     }
 
@@ -111,7 +111,7 @@ final class TokenizerTest extends TestCase
     public function parsesEmptyQuotedString(): void
     {
         $tokens = $this->tokenizer->tokenize('""');
-        self::assertSame(TokenType::String_, $tokens[0]->type);
+        self::assertSame(TokenType::STRING_, $tokens[0]->type);
         self::assertSame('', $tokens[0]->value);
     }
 
@@ -143,7 +143,7 @@ final class TokenizerTest extends TestCase
     {
         $tokens = $this->tokenizer->tokenize("{11}\r\nHello World");
         self::assertCount(1, $tokens);
-        self::assertSame(TokenType::Literal, $tokens[0]->type);
+        self::assertSame(TokenType::LITERAL, $tokens[0]->type);
         self::assertSame('Hello World', $tokens[0]->value);
     }
 
@@ -151,7 +151,7 @@ final class TokenizerTest extends TestCase
     public function parsesNonSyncLiteral(): void
     {
         $tokens = $this->tokenizer->tokenize("{5+}\r\nHello");
-        self::assertSame(TokenType::Literal, $tokens[0]->type);
+        self::assertSame(TokenType::LITERAL, $tokens[0]->type);
         self::assertSame('Hello', $tokens[0]->value);
     }
 
@@ -159,7 +159,7 @@ final class TokenizerTest extends TestCase
     public function parsesZeroLengthLiteral(): void
     {
         $tokens = $this->tokenizer->tokenize("{0}\r\n");
-        self::assertSame(TokenType::Literal, $tokens[0]->type);
+        self::assertSame(TokenType::LITERAL, $tokens[0]->type);
         self::assertSame('', $tokens[0]->value);
     }
 
@@ -179,7 +179,7 @@ final class TokenizerTest extends TestCase
     {
         $tokens = $this->tokenizer->tokenize('()');
         self::assertCount(1, $tokens);
-        self::assertSame(TokenType::List_, $tokens[0]->type);
+        self::assertSame(TokenType::LIST_, $tokens[0]->type);
         self::assertCount(0, $tokens[0]->children);
     }
 
@@ -252,7 +252,7 @@ final class TokenizerTest extends TestCase
     {
         $tokens = $this->tokenizer->tokenize('1:*');
         self::assertCount(1, $tokens);
-        self::assertSame(TokenType::Sequence, $tokens[0]->type);
+        self::assertSame(TokenType::SEQUENCE, $tokens[0]->type);
         self::assertSame('1:*', $tokens[0]->value);
     }
 
@@ -260,7 +260,7 @@ final class TokenizerTest extends TestCase
     public function parsesSequenceList(): void
     {
         $tokens = $this->tokenizer->tokenize('1,3,5:7');
-        self::assertSame(TokenType::Sequence, $tokens[0]->type);
+        self::assertSame(TokenType::SEQUENCE, $tokens[0]->type);
         self::assertSame('1,3,5:7', $tokens[0]->value);
     }
 
@@ -268,14 +268,14 @@ final class TokenizerTest extends TestCase
     public function parsesSingleStar(): void
     {
         $tokens = $this->tokenizer->tokenize('*');
-        self::assertSame(TokenType::Sequence, $tokens[0]->type);
+        self::assertSame(TokenType::SEQUENCE, $tokens[0]->type);
     }
 
     #[Test]
     public function singleNumberIsNumber(): void
     {
         $tokens = $this->tokenizer->tokenize('42');
-        self::assertSame(TokenType::Number, $tokens[0]->type);
+        self::assertSame(TokenType::NUMBER, $tokens[0]->type);
     }
 
     // === SECTIONS ===
@@ -286,7 +286,7 @@ final class TokenizerTest extends TestCase
         $tokens = $this->tokenizer->tokenize('BODY[]');
         self::assertCount(2, $tokens);
         self::assertSame('BODY', $tokens[0]->stringValue());
-        self::assertSame(TokenType::Section, $tokens[1]->type);
+        self::assertSame(TokenType::SECTION, $tokens[1]->type);
         self::assertSame('', $tokens[1]->value);
     }
 
@@ -294,7 +294,7 @@ final class TokenizerTest extends TestCase
     public function parsesSectionHeader(): void
     {
         $tokens = $this->tokenizer->tokenize('BODY[HEADER]');
-        self::assertSame(TokenType::Section, $tokens[1]->type);
+        self::assertSame(TokenType::SECTION, $tokens[1]->type);
         self::assertSame('HEADER', $tokens[1]->value);
     }
 
@@ -319,7 +319,7 @@ final class TokenizerTest extends TestCase
     {
         $tokens = $this->tokenizer->tokenize('BODY[]<0.1024>');
         self::assertCount(3, $tokens);
-        self::assertSame(TokenType::Partial, $tokens[2]->type);
+        self::assertSame(TokenType::PARTIAL, $tokens[2]->type);
         self::assertSame('0.1024', $tokens[2]->value);
     }
 
@@ -351,7 +351,7 @@ final class TokenizerTest extends TestCase
         $tokens = $this->tokenizer->tokenize('A003 FETCH 1:* (FLAGS ENVELOPE RFC822.SIZE)');
         self::assertCount(4, $tokens);
         self::assertSame('FETCH', $tokens[1]->stringValue());
-        self::assertSame(TokenType::Sequence, $tokens[2]->type);
+        self::assertSame(TokenType::SEQUENCE, $tokens[2]->type);
         self::assertTrue($tokens[3]->isList());
         self::assertCount(3, $tokens[3]->children);
     }
@@ -373,7 +373,7 @@ final class TokenizerTest extends TestCase
         $tokens = $this->tokenizer->tokenize('A005 STORE 1:3 +FLAGS (\\Deleted)');
         self::assertCount(5, $tokens);
         self::assertSame('STORE', $tokens[1]->stringValue());
-        self::assertSame(TokenType::Sequence, $tokens[2]->type);
+        self::assertSame(TokenType::SEQUENCE, $tokens[2]->type);
         self::assertSame('+FLAGS', $tokens[3]->stringValue());
         self::assertTrue($tokens[4]->isList());
     }
@@ -406,7 +406,7 @@ final class TokenizerTest extends TestCase
         // Find the literal token
         $literalFound = false;
         foreach ($tokens as $t) {
-            if ($t->type === TokenType::Literal) {
+            if ($t->type === TokenType::LITERAL) {
                 self::assertSame($msg, $t->value);
                 $literalFound = true;
             }
@@ -474,12 +474,12 @@ final class TokenizerTest extends TestCase
     {
         $tokens = $this->tokenizer->tokenize('A001 OK NIL 42 "test" (a b) 1:3');
         self::assertCount(7, $tokens);
-        self::assertSame(TokenType::Atom, $tokens[0]->type);    // A001
-        self::assertSame(TokenType::Atom, $tokens[1]->type);    // OK
-        self::assertSame(TokenType::Nil, $tokens[2]->type);     // NIL
-        self::assertSame(TokenType::Number, $tokens[3]->type);  // 42
-        self::assertSame(TokenType::String_, $tokens[4]->type); // "test"
-        self::assertSame(TokenType::List_, $tokens[5]->type);   // (a b)
-        self::assertSame(TokenType::Sequence, $tokens[6]->type);// 1:3
+        self::assertSame(TokenType::ATOM, $tokens[0]->type);    // A001
+        self::assertSame(TokenType::ATOM, $tokens[1]->type);    // OK
+        self::assertSame(TokenType::NIL, $tokens[2]->type);     // NIL
+        self::assertSame(TokenType::NUMBER, $tokens[3]->type);  // 42
+        self::assertSame(TokenType::STRING_, $tokens[4]->type); // "test"
+        self::assertSame(TokenType::LIST_, $tokens[5]->type);   // (a b)
+        self::assertSame(TokenType::SEQUENCE, $tokens[6]->type);// 1:3
     }
 }

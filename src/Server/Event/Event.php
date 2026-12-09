@@ -26,7 +26,7 @@ abstract class Event
 {
     private bool|null $accepted = null;
     private mixed $result = null;
-    private ResponseStatus $rejectStatus = ResponseStatus::No;
+    private ResponseStatus $rejectStatus = ResponseStatus::NO;
     private ResponseCode|null $rejectCode = null;
     private string $rejectText = '';
 
@@ -45,7 +45,7 @@ abstract class Event
 
     public function reject(
         string $text,
-        ResponseStatus $status = ResponseStatus::No,
+        ResponseStatus $status = ResponseStatus::NO,
         ResponseCode|null $code = null,
     ): void {
         if ($this->accepted !== null) {

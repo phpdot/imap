@@ -51,31 +51,31 @@ final class SearchQueryParser
         if ($pos >= $len) {
             throw new ParseException(
                 'Unexpected end of search query',
-                ParseErrorCode::UnexpectedEndOfInput,
+                ParseErrorCode::UNEXPECTED_END_OF_INPUT,
             );
         }
 
         $token = $tokens[$pos];
 
-        if ($token->type === TokenType::List_) {
+        if ($token->type === TokenType::LIST_) {
             $pos++;
             $subParser = new self();
             $children = $subParser->parse($token->children);
             if (count($children) === 1) {
                 return $children[0];
             }
-            return new SearchQuery(SearchKey::All, children: $children);
+            return new SearchQuery(SearchKey::ALL, children: $children);
         }
 
-        if ($token->type === TokenType::Sequence || $token->type === TokenType::Number) {
+        if ($token->type === TokenType::SEQUENCE || $token->type === TokenType::NUMBER) {
             $pos++;
-            return new SearchQuery(SearchKey::SequenceSet, $token->stringValue());
+            return new SearchQuery(SearchKey::SEQUENCE_SET, $token->stringValue());
         }
 
         $keyStr = strtoupper($token->stringValue());
         $searchKey = SearchKey::tryFrom($keyStr);
 
-        if ($searchKey === SearchKey::SequenceSet) {
+        if ($searchKey === SearchKey::SEQUENCE_SET) {
             $searchKey = null;
         }
 
@@ -83,18 +83,18 @@ final class SearchQueryParser
 
             if (preg_match('/^[\d*,:]+$/', $token->stringValue()) === 1) {
                 $pos++;
-                return new SearchQuery(SearchKey::SequenceSet, $token->stringValue());
+                return new SearchQuery(SearchKey::SEQUENCE_SET, $token->stringValue());
             }
             throw new ParseException(
                 sprintf('Unknown search key: %s', $keyStr),
-                ParseErrorCode::InvalidCommand,
+                ParseErrorCode::INVALID_COMMAND,
                 $pos,
             );
         }
 
         $pos++;
 
-        if ($searchKey === SearchKey::Modseq
+        if ($searchKey === SearchKey::MODSEQ
             && isset($tokens[$pos], $tokens[$pos + 1], $tokens[$pos + 2])
             && !ctype_digit($tokens[$pos]->stringValue())
         ) {
@@ -140,9 +140,9 @@ final class SearchQueryParser
         $pos++;
 
         $operator = match ($key) {
-            SearchKey::Before, SearchKey::SentBefore => '<',
-            SearchKey::On, SearchKey::SentOn => '=',
-            SearchKey::Since, SearchKey::SentSince => '>=',
+            SearchKey::BEFORE, SearchKey::SENT_BEFORE => '<',
+            SearchKey::ON, SearchKey::SENT_ON => '=',
+            SearchKey::SINCE, SearchKey::SENT_SINCE => '>=',
             default => '=',
         };
 
@@ -159,8 +159,8 @@ final class SearchQueryParser
         $pos++;
 
         $operator = match ($key) {
-            SearchKey::Larger => '>',
-            SearchKey::Smaller => '<',
+            SearchKey::LARGER => '>',
+            SearchKey::SMALLER => '<',
             default => null,
         };
 
@@ -210,7 +210,7 @@ final class SearchQueryParser
         $headerValue = $tokens[$pos]->stringValue();
         $pos++;
 
-        return new SearchQuery(SearchKey::Header, $headerValue, header: $headerName);
+        return new SearchQuery(SearchKey::HEADER, $headerValue, header: $headerName);
     }
 
     /**
@@ -221,7 +221,7 @@ final class SearchQueryParser
         if ($pos >= $len) {
             throw new ParseException(
                 sprintf('Missing argument for %s', $context),
-                ParseErrorCode::UnexpectedEndOfInput,
+                ParseErrorCode::UNEXPECTED_END_OF_INPUT,
                 $pos,
             );
         }

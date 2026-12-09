@@ -110,11 +110,11 @@ $handler->onLogin(static function (LoginEvent $event, ConnectionContext $ctx): v
 
 $handler->onList(static function (ListEvent $event, ConnectionContext $ctx): void {
     $event->accept([
-        new MailboxInfo(new Mailbox('INBOX'), '/', [MailboxAttribute::HasNoChildren]),
-        new MailboxInfo(new Mailbox('Sent'), '/', [MailboxAttribute::HasNoChildren, MailboxAttribute::Sent]),
-        new MailboxInfo(new Mailbox('Trash'), '/', [MailboxAttribute::HasNoChildren, MailboxAttribute::Trash]),
-        new MailboxInfo(new Mailbox('Junk'), '/', [MailboxAttribute::HasNoChildren, MailboxAttribute::Junk]),
-        new MailboxInfo(new Mailbox('Drafts'), '/', [MailboxAttribute::HasNoChildren, MailboxAttribute::Drafts]),
+        new MailboxInfo(new Mailbox('INBOX'), '/', [MailboxAttribute::HAS_NO_CHILDREN]),
+        new MailboxInfo(new Mailbox('Sent'), '/', [MailboxAttribute::HAS_NO_CHILDREN, MailboxAttribute::SENT]),
+        new MailboxInfo(new Mailbox('Trash'), '/', [MailboxAttribute::HAS_NO_CHILDREN, MailboxAttribute::TRASH]),
+        new MailboxInfo(new Mailbox('Junk'), '/', [MailboxAttribute::HAS_NO_CHILDREN, MailboxAttribute::JUNK]),
+        new MailboxInfo(new Mailbox('Drafts'), '/', [MailboxAttribute::HAS_NO_CHILDREN, MailboxAttribute::DRAFTS]),
     ]);
 });
 

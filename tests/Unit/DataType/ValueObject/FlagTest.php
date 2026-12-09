@@ -25,7 +25,7 @@ final class FlagTest extends TestCase
         $flag = new Flag('\\Seen');
         self::assertTrue($flag->isSystem());
         self::assertFalse($flag->isKeyword());
-        self::assertSame(SystemFlag::Seen, $flag->systemFlag);
+        self::assertSame(SystemFlag::SEEN, $flag->systemFlag);
         self::assertSame('\\Seen', $flag->value);
     }
 
@@ -34,7 +34,7 @@ final class FlagTest extends TestCase
     {
         $flag = new Flag('\\seen');
         self::assertTrue($flag->isSystem());
-        self::assertSame(SystemFlag::Seen, $flag->systemFlag);
+        self::assertSame(SystemFlag::SEEN, $flag->systemFlag);
         self::assertSame('\\Seen', $flag->value); // normalized
     }
 

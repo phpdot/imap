@@ -13,11 +13,11 @@ namespace PHPdot\Mail\IMAP\Protocol;
 
 enum TokenizerState: int
 {
-    case Normal = 0;
-    case Atom = 1;
-    case String_ = 2;
-    case Literal = 3;
-    case Sequence = 4;
-    case Partial = 5;
-    case Text = 6;
+    case NORMAL = 0;
+    case ATOM = 1;
+    case STRING_ = 2;
+    case LITERAL = 3;
+    case SEQUENCE = 4;
+    case PARTIAL = 5;
+    case TEXT = 6;
 }

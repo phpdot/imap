@@ -13,11 +13,11 @@ namespace PHPdot\Mail\IMAP\DataType\Enum;
 
 enum SystemFlag: string
 {
-    case Answered = '\\Answered';
-    case Flagged = '\\Flagged';
-    case Deleted = '\\Deleted';
-    case Seen = '\\Seen';
-    case Draft = '\\Draft';
+    case ANSWERED = '\\Answered';
+    case FLAGGED = '\\Flagged';
+    case DELETED = '\\Deleted';
+    case SEEN = '\\Seen';
+    case DRAFT = '\\Draft';
 
     public static function tryFromCaseInsensitive(string $value): self|null
     {

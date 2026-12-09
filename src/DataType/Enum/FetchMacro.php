@@ -13,9 +13,9 @@ namespace PHPdot\Mail\IMAP\DataType\Enum;
 
 enum FetchMacro: string
 {
-    case All = 'ALL';
-    case Fast = 'FAST';
-    case Full = 'FULL';
+    case ALL = 'ALL';
+    case FAST = 'FAST';
+    case FULL = 'FULL';
 
     /**
      * @return list<FetchAttribute>
@@ -23,23 +23,23 @@ enum FetchMacro: string
     public function expand(): array
     {
         return match ($this) {
-            self::All => [
-                FetchAttribute::Flags,
-                FetchAttribute::InternalDate,
-                FetchAttribute::Rfc822Size,
-                FetchAttribute::Envelope,
+            self::ALL => [
+                FetchAttribute::FLAGS,
+                FetchAttribute::INTERNAL_DATE,
+                FetchAttribute::RFC822_SIZE,
+                FetchAttribute::ENVELOPE,
             ],
-            self::Fast => [
-                FetchAttribute::Flags,
-                FetchAttribute::InternalDate,
-                FetchAttribute::Rfc822Size,
+            self::FAST => [
+                FetchAttribute::FLAGS,
+                FetchAttribute::INTERNAL_DATE,
+                FetchAttribute::RFC822_SIZE,
             ],
-            self::Full => [
-                FetchAttribute::Flags,
-                FetchAttribute::InternalDate,
-                FetchAttribute::Rfc822Size,
-                FetchAttribute::Envelope,
-                FetchAttribute::Body,
+            self::FULL => [
+                FetchAttribute::FLAGS,
+                FetchAttribute::INTERNAL_DATE,
+                FetchAttribute::RFC822_SIZE,
+                FetchAttribute::ENVELOPE,
+                FetchAttribute::BODY,
             ],
         };
     }

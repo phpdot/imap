@@ -13,12 +13,12 @@ namespace PHPdot\Mail\IMAP\DataType\Enum;
 
 enum StatusAttribute: string
 {
-    case Messages = 'MESSAGES';
-    case UidNext = 'UIDNEXT';
-    case UidValidity = 'UIDVALIDITY';
-    case Unseen = 'UNSEEN';
-    case Deleted = 'DELETED';
-    case Size = 'SIZE';
-    case HighestModseq = 'HIGHESTMODSEQ';
-    case Recent = 'RECENT';
+    case MESSAGES = 'MESSAGES';
+    case UID_NEXT = 'UIDNEXT';
+    case UID_VALIDITY = 'UIDVALIDITY';
+    case UNSEEN = 'UNSEEN';
+    case DELETED = 'DELETED';
+    case SIZE = 'SIZE';
+    case HIGHEST_MODSEQ = 'HIGHESTMODSEQ';
+    case RECENT = 'RECENT';
 }

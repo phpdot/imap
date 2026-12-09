@@ -85,7 +85,7 @@ final class ResponseInterpreter
                         $section = $next->stringValue();
                         $i += 2;
 
-                        if (isset($tokens[$i]) && $tokens[$i]->type === TokenType::Partial) {
+                        if (isset($tokens[$i]) && $tokens[$i]->type === TokenType::PARTIAL) {
                             $i++;
                         }
                         $bodySections[$section] = isset($tokens[$i]) && !$tokens[$i]->isNil()
@@ -270,7 +270,7 @@ final class ResponseInterpreter
     {
         $results = [];
         foreach ($response->tokens as $token) {
-            if ($token->type === TokenType::Number) {
+            if ($token->type === TokenType::NUMBER) {
                 $results[] = $token->intValue();
             }
         }
@@ -423,7 +423,7 @@ final class ResponseInterpreter
         $description = $this->nstring($children[4] ?? null);
         $encoding = ContentEncoding::tryFromCaseInsensitive(
             $this->nstring($children[5] ?? null) ?? '7BIT',
-        ) ?? ContentEncoding::SevenBit;
+        ) ?? ContentEncoding::SEVEN_BIT;
         $size = ($children[6] ?? null)?->intValue() ?? 0;
 
         $pos = 7;

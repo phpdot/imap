@@ -53,64 +53,64 @@ final class QueryMatcher
     {
         return match ($query->key) {
 
-            SearchKey::All => $this->matchesAll($query->children, $message, $maxSequence, $maxUid),
+            SearchKey::ALL => $this->matchesAll($query->children, $message, $maxSequence, $maxUid),
 
-            SearchKey::Answered => $this->hasFlag($message, '\\Answered'),
-            SearchKey::Deleted => $this->hasFlag($message, '\\Deleted'),
-            SearchKey::Draft => $this->hasFlag($message, '\\Draft'),
-            SearchKey::Flagged => $this->hasFlag($message, '\\Flagged'),
-            SearchKey::Seen => $this->hasFlag($message, '\\Seen'),
-            SearchKey::Recent => $this->hasFlag($message, '\\Recent'),
-            SearchKey::Unanswered => !$this->hasFlag($message, '\\Answered'),
-            SearchKey::Undeleted => !$this->hasFlag($message, '\\Deleted'),
-            SearchKey::Undraft => !$this->hasFlag($message, '\\Draft'),
-            SearchKey::Unflagged => !$this->hasFlag($message, '\\Flagged'),
-            SearchKey::Unseen => !$this->hasFlag($message, '\\Seen'),
-            SearchKey::New_ => $this->hasFlag($message, '\\Recent') && !$this->hasFlag($message, '\\Seen'),
-            SearchKey::Old => !$this->hasFlag($message, '\\Recent'),
-            SearchKey::Keyword => $this->hasFlag($message, (string) $query->value),
-            SearchKey::Unkeyword => !$this->hasFlag($message, (string) $query->value),
+            SearchKey::ANSWERED => $this->hasFlag($message, '\\Answered'),
+            SearchKey::DELETED => $this->hasFlag($message, '\\Deleted'),
+            SearchKey::DRAFT => $this->hasFlag($message, '\\Draft'),
+            SearchKey::FLAGGED => $this->hasFlag($message, '\\Flagged'),
+            SearchKey::SEEN => $this->hasFlag($message, '\\Seen'),
+            SearchKey::RECENT => $this->hasFlag($message, '\\Recent'),
+            SearchKey::UNANSWERED => !$this->hasFlag($message, '\\Answered'),
+            SearchKey::UNDELETED => !$this->hasFlag($message, '\\Deleted'),
+            SearchKey::UNDRAFT => !$this->hasFlag($message, '\\Draft'),
+            SearchKey::UNFLAGGED => !$this->hasFlag($message, '\\Flagged'),
+            SearchKey::UNSEEN => !$this->hasFlag($message, '\\Seen'),
+            SearchKey::NEW_ => $this->hasFlag($message, '\\Recent') && !$this->hasFlag($message, '\\Seen'),
+            SearchKey::OLD => !$this->hasFlag($message, '\\Recent'),
+            SearchKey::KEYWORD => $this->hasFlag($message, (string) $query->value),
+            SearchKey::UNKEYWORD => !$this->hasFlag($message, (string) $query->value),
 
-            SearchKey::Before => $this->compareDate($message['internalDate'], (string) $query->value, '<'),
-            SearchKey::On => $this->compareDate($message['internalDate'], (string) $query->value, '='),
-            SearchKey::Since => $this->compareDate($message['internalDate'], (string) $query->value, '>='),
-            SearchKey::SentBefore => $this->compareHeaderDate($message, (string) $query->value, '<'),
-            SearchKey::SentOn => $this->compareHeaderDate($message, (string) $query->value, '='),
-            SearchKey::SentSince => $this->compareHeaderDate($message, (string) $query->value, '>='),
+            SearchKey::BEFORE => $this->compareDate($message['internalDate'], (string) $query->value, '<'),
+            SearchKey::ON => $this->compareDate($message['internalDate'], (string) $query->value, '='),
+            SearchKey::SINCE => $this->compareDate($message['internalDate'], (string) $query->value, '>='),
+            SearchKey::SENT_BEFORE => $this->compareHeaderDate($message, (string) $query->value, '<'),
+            SearchKey::SENT_ON => $this->compareHeaderDate($message, (string) $query->value, '='),
+            SearchKey::SENT_SINCE => $this->compareHeaderDate($message, (string) $query->value, '>='),
 
-            SearchKey::Larger => $message['size'] > (int) $query->value,
-            SearchKey::Smaller => $message['size'] < (int) $query->value,
+            SearchKey::LARGER => $message['size'] > (int) $query->value,
+            SearchKey::SMALLER => $message['size'] < (int) $query->value,
 
-            SearchKey::Bcc => $this->headerContains($message, 'bcc', (string) $query->value),
-            SearchKey::Cc => $this->headerContains($message, 'cc', (string) $query->value),
-            SearchKey::From => $this->headerContains($message, 'from', (string) $query->value),
-            SearchKey::To => $this->headerContains($message, 'to', (string) $query->value),
-            SearchKey::Subject => $this->headerContains($message, 'subject', (string) $query->value),
-            SearchKey::Body => str_contains(
+            SearchKey::BCC => $this->headerContains($message, 'bcc', (string) $query->value),
+            SearchKey::CC => $this->headerContains($message, 'cc', (string) $query->value),
+            SearchKey::FROM => $this->headerContains($message, 'from', (string) $query->value),
+            SearchKey::TO => $this->headerContains($message, 'to', (string) $query->value),
+            SearchKey::SUBJECT => $this->headerContains($message, 'subject', (string) $query->value),
+            SearchKey::BODY => str_contains(
                 mb_strtolower($message['bodyText']),
                 mb_strtolower((string) $query->value),
             ),
-            SearchKey::Text => $this->textContains($message, (string) $query->value),
-            SearchKey::Header => $this->headerContains($message, (string) $query->header, (string) $query->value),
+            SearchKey::TEXT => $this->textContains($message, (string) $query->value),
+            SearchKey::HEADER => $this->headerContains($message, (string) $query->header, (string) $query->value),
 
-            SearchKey::Uid => $this->inSet(
+            SearchKey::UID => $this->inSet(
                 (string) $query->value,
                 $message['uid'],
                 max($maxUid, $message['uid']),
             ),
-            SearchKey::SequenceSet => $this->inSet(
+            SearchKey::SEQUENCE_SET => $this->inSet(
                 (string) $query->value,
                 $message['sequenceNumber'],
                 max($maxSequence, $message['sequenceNumber']),
             ),
 
-            SearchKey::Not => $query->children !== []
+            SearchKey::NOT => $query->children !== []
                 && !$this->matches($query->children[0], $message, $maxSequence, $maxUid),
-            SearchKey::Or_ => $query->children !== [] && count($query->children) >= 2
+            SearchKey::OR_ => $query->children !== [] && count($query->children) >= 2
                 && ($this->matches($query->children[0], $message, $maxSequence, $maxUid)
                     || $this->matches($query->children[1], $message, $maxSequence, $maxUid)),
 
-            SearchKey::Modseq => !isset($message['modseq']) || $message['modseq'] >= (int) $query->value,
+            SearchKey::MODSEQ => !isset($message['modseq']) || $message['modseq'] >= (int) $query->value,
         };
     }
 

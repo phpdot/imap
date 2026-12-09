@@ -54,7 +54,7 @@ final class BodyStructureBuilder
             params: $params !== [] ? new BodyFieldParams($params) : null,
             id: $id,
             description: $description,
-            encoding: ContentEncoding::tryFromCaseInsensitive($encoding) ?? ContentEncoding::SevenBit,
+            encoding: ContentEncoding::tryFromCaseInsensitive($encoding) ?? ContentEncoding::SEVEN_BIT,
             size: $size,
             lines: $lines,
             md5: $md5,

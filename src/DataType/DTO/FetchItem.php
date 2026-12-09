@@ -44,7 +44,7 @@ readonly class FetchItem
 
         for ($i = 0; $i < $count; $i++) {
             $token = $tokens[$i];
-            if ($token->type === TokenType::Section || $token->type === TokenType::Partial) {
+            if ($token->type === TokenType::SECTION || $token->type === TokenType::PARTIAL) {
                 continue;
             }
 
@@ -57,11 +57,11 @@ readonly class FetchItem
             $offset = null;
             $length = null;
 
-            if (isset($tokens[$i + 1]) && $tokens[$i + 1]->type === TokenType::Section) {
+            if (isset($tokens[$i + 1]) && $tokens[$i + 1]->type === TokenType::SECTION) {
                 $section = $tokens[$i + 1]->stringValue();
                 $i++;
 
-                if (isset($tokens[$i + 1]) && $tokens[$i + 1]->type === TokenType::Partial) {
+                if (isset($tokens[$i + 1]) && $tokens[$i + 1]->type === TokenType::PARTIAL) {
                     $parts = explode('.', $tokens[$i + 1]->stringValue(), 2);
                     $offset = max(0, (int) $parts[0]);
                     $length = isset($parts[1]) ? max(0, (int) $parts[1]) : null;
