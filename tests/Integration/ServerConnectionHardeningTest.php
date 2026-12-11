@@ -94,7 +94,10 @@ final class ServerConnectionHardeningTest extends TestCase
         $select->resume();
 
         self::assertSame([], $second->getReturn());
-        $all = implode('', $select->getReturn());
+        $selected = $select->getReturn();
+        self::assertIsArray($selected);
+        self::assertContainsOnlyString($selected);
+        $all = implode('', $selected);
         self::assertStringContainsString('b OK [READ-WRITE] SELECT completed', $all);
         self::assertGreaterThan(strpos($all, 'b OK'), strpos($all, 'c '));
         self::assertStringNotContainsString('not allowed in', $all);
@@ -345,9 +348,11 @@ final class ServerConnectionHardeningTest extends TestCase
 
         self::assertSame([], $noop->getReturn());
         $responses = $fetch->getReturn();
+        self::assertIsArray($responses);
         self::assertInstanceOf(Iterator::class, $responses[0]);
         self::assertTrue($conn->hasBacklog());
         foreach ($responses[0] as $chunk) {
+            self::assertIsString($chunk);
             self::assertStringContainsString('UID 1', $chunk);
         }
 

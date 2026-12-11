@@ -56,7 +56,7 @@ $handler->onLogin(static function (LoginEvent $event, ConnectionContext $ctx): v
 $server = new StreamServer(
     $handler,
     '127.0.0.1',
-    (int) $port,
+    $port,
 );
 if (($argv[4] ?? '') === 'starttls') {
     $server->enableTls($certFile, $keyFile);

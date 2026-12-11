@@ -93,7 +93,10 @@ final class StreamServerStartTlsTest extends TestCase
     private function bootServerOnce(callable $client): string
     {
         $port = random_int(25000, 49999);
-        $stderr = tempnam(sys_get_temp_dir(), 'imap-starttls-') ?: throw new RuntimeException('temp file failed');
+        $stderr = tempnam(sys_get_temp_dir(), 'imap-starttls-');
+        if ($stderr === false) {
+            throw new RuntimeException('temp file failed');
+        }
 
         $proc = proc_open(
             [

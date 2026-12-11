@@ -65,16 +65,25 @@ final class ModifiedUtf7Test extends TestCase
         self::assertSame($plain, ModifiedUtf7::decode($plain));
     }
 
-    #[Test]
-    public function decodeRefusesSpellingsEncodeWouldNotProduce(): void
+    /**
+     * @return array<string, array{0: string}>
+     */
+    public static function nonCanonicalSpellingProvider(): array
     {
-        foreach (['&AEkATgBCAE8AWA-', '&AAoADQ-', '&3AA-', '&AAA-'] as $spelling) {
-            try {
-                ModifiedUtf7::decode($spelling);
-                self::fail($spelling . ' was decoded');
-            } catch (EncodingException) {
-                self::assertTrue(true);
-            }
-        }
+        return [
+            'printable ASCII in base64' => ['&AEkATgBCAE8AWA-'],
+            'line feed and carriage return' => ['&AAoADQ-'],
+            'unpaired low surrogate' => ['&3AA-'],
+            'NUL' => ['&AAA-'],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('nonCanonicalSpellingProvider')]
+    public function decodeRefusesSpellingsEncodeWouldNotProduce(string $spelling): void
+    {
+        $this->expectException(EncodingException::class);
+
+        ModifiedUtf7::decode($spelling);
     }
 }

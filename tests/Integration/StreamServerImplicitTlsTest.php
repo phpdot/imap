@@ -18,6 +18,7 @@ namespace PHPdot\Mail\IMAP\Tests\Integration;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
+use Throwable;
 
 /**
  * Implicit TLS (IMAPS) behavior.
@@ -101,19 +102,17 @@ final class StreamServerImplicitTlsTest extends TestCase
      */
     private function withServer(callable $client): void
     {
-        $failure = null;
-
-        for ($attempt = 0; $attempt < 3; $attempt++) {
+        for ($attempt = 1; ; $attempt++) {
             try {
                 $this->bootServerOnce($client);
 
                 return;
             } catch (BootCollision $collision) {
-                $failure = $collision;
+                if ($attempt === 3) {
+                    throw $collision;
+                }
             }
         }
-
-        throw $failure;
     }
 
     /**
@@ -126,8 +125,14 @@ final class StreamServerImplicitTlsTest extends TestCase
     private function bootServerOnce(callable $client): void
     {
         $port = random_int(25000, 49999);
-        $stdout = tempnam(sys_get_temp_dir(), 'imaps-out-') ?: throw new RuntimeException('temp file failed');
-        $stderr = tempnam(sys_get_temp_dir(), 'imaps-err-') ?: throw new RuntimeException('temp file failed');
+        $stdout = tempnam(sys_get_temp_dir(), 'imaps-out-');
+        if ($stdout === false) {
+            throw new RuntimeException('temp file failed');
+        }
+        $stderr = tempnam(sys_get_temp_dir(), 'imaps-err-');
+        if ($stderr === false) {
+            throw new RuntimeException('temp file failed');
+        }
 
         $proc = proc_open(
             [PHP_BINARY, __DIR__ . '/../fixtures/implicit_tls_imap_server.php', (string) $port, self::$certFile, self::$keyFile],
@@ -146,7 +151,7 @@ final class StreamServerImplicitTlsTest extends TestCase
             $serverLog = (string) file_get_contents($stderr);
 
             if (str_contains($failure->getMessage(), 'never came up')) {
-                throw new BootCollision($serverLog, $failure);
+                throw new BootCollision($serverLog, 0, $failure);
             }
 
             throw new RuntimeException(

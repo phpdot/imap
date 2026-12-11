@@ -46,7 +46,9 @@ final class ImapClientTest extends TestCase
 
     private function serverRead(): string
     {
-        return fread($this->serverSide, 65536) ?: '';
+        $read = fread($this->serverSide, 65536);
+
+        return $read === false ? '' : $read;
     }
 
     #[Test]
