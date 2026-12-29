@@ -6,7 +6,7 @@ IMAP4rev1/IMAP4rev2 protocol library for PHP. Client and server.
 
 | Requirement | Constraint |
 |---|---|
-| PHP | `>=8.5` |
+| PHP | `>= 8.5` |
 | `ext-mbstring` | `*` |
 
 Development only:  `friendsofphp/php-cs-fixer` `^3.94`,  `phpstan/phpstan` `^2.0`,  `phpstan/phpstan-strict-rules` `^2.0`,  `phpunit/phpunit` `^13.0`.

@@ -37,8 +37,27 @@
             "PHPdot\\Mail\\IMAP\\Tests\\": "tests/"
         }
     },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "cs-fix": "php-cs-fixer fix",
+        "cs-check": "php-cs-fixer fix --dry-run --diff",
+        "check": [
+            "@test",
+            "@analyse",
+            "@cs-check"
+        ]
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.8.x-dev"
+        }
+    },
     "config": {
         "sort-packages": true
     },
-    "minimum-stability": "stable"
+    "support": {
+        "source": "https://github.com/phpdot/imap",
+        "issues": "https://github.com/phpdot/monorepo/issues"
+    }
 }
